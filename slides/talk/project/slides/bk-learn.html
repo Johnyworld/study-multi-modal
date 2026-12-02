@@ -1,0 +1,19 @@
+<section id="bk-learn" class="alt">
+<div class="head"><p class="eyebrow">백업 ④ · 2·4장 더 깊이</p><h2>가중치는 ‘틀린 만큼 조금씩 고치기’로 정해집니다</h2></div>
+<div class="flow">
+<div class="node in" style="--i:0"><p class="nt">① 계산해 보기</p><p class="nv" style="font-size:24px">2×1 + 1×0 + 3×2 = 8</p><p class="ns">순전파 (Forward Pass)</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="node in" style="--i:1"><p class="nt">② 얼마나 틀렸나</p><p class="nv" style="font-size:24px">정답 10 → 2 부족</p><p class="ns">손실 (Loss)</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="node in" style="--i:2"><p class="nt">③ 누구 탓인가</p><p class="nv" style="font-size:24px">입력이 큰 자리일수록</p><p class="ns">역전파 (Backpropagation)</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="node on in" style="--i:3"><p class="nt">④ 조금만 고치기</p><p class="nv" style="font-size:24px">+0.2, +0.1, +0.3</p><p class="ns">경사 하강법 (Gradient Descent)</p></div>
+</div>
+<table class="tbl in" style="--i:4">
+<tr class="hd"><th style="width:28%"></th><th style="width:18%">가중치 1</th><th style="width:18%">가중치 2</th><th style="width:18%">가중치 3</th><th style="width:18%">결과 (정답 10)</th></tr>
+<tr><td>고치기 전</td><td>1</td><td>0</td><td>2</td><td>8</td></tr>
+<tr class="hl"><td>한 번 고친 후</td><td>1.2</td><td>0.1</td><td>2.3</td><td><b>9.4</b></td></tr>
+</table>
+<p class="say">이걸 수많은 예시로 <span class="a">수백만 번</span> 반복하면 쓸 만한 가중치가 남습니다.</p>
+<aside>16번 슬라이드의 작은 예(입력 2, 1, 3)를 그대로 씁니다. ① 지금 가중치로 계산하면 8이 나옵니다. ② 정답이 10이라면 2만큼 모자랍니다. ③ 결과에 영향을 많이 준 가중치를 더 많이 고칩니다. 영향력은 짝지어진 입력 크기에 비례해서 입력이 3인 자리를 가장 많이 고칩니다. ④ 한 번에 조금만 고칩니다. 고치는 양은 틀린 양(2) × 입력 × 학습률(Learning Rate, 여기서는 0.05)이라 +0.2, +0.1, +0.3이 되고, 다시 계산하면 9.4로 정답에 가까워집니다(손실을 ‘차이의 제곱 ÷ 2’로 잡고 계산한 값). 실제 모델은 정답이 사람이 아니라 데이터에서 옵니다. CLIP은 원래 붙어 있던 사진과 설명이 정답 짝이고, LLaVA는 사진 설명과 질문-답 데이터가 정답입니다. 역전파는 마지막 답이 틀린 정도를 맨 앞 변환기까지 거슬러 보내서, 수억 개 가중치를 한꺼번에 조금씩 고칩니다.</aside>
+</section>

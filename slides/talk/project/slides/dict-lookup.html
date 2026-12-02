@@ -1,0 +1,23 @@
+<section id="dict-lookup" class="alt">
+<div class="head"><p class="eyebrow">2장 · 단어는 사전에서</p><h2>사전 찾기는 ‘줄 번호로 꺼내기’입니다</h2></div>
+<div class="two" style="align-items:flex-start">
+<div class="col">
+<table class="tbl" style="font-size:30px">
+<tr class="hd"><th style="width:22%">번호</th><th style="width:26%">단어 조각</th><th style="width:52%">임베딩 (숫자 1,024개)</th></tr>
+<tr><td>0</td><td>!</td><td>[0.02, -0.31, …]</td></tr>
+<tr><td>⋮</td><td>⋮</td><td>⋮</td></tr>
+<tr class="hl"><td>15,342</td><td>고양이</td><td>[0.81, 0.12, …]</td></tr>
+<tr><td>⋮</td><td>⋮</td><td>⋮</td></tr>
+<tr><td>50,256</td><td>(마지막)</td><td>[-0.44, 0.09, …]</td></tr>
+</table>
+<p class="tag">번호와 숫자는 설명용 예시입니다. 표 크기는 GPT-2 Medium 기준</p>
+</div>
+<div class="col">
+<div class="verdict"><p class="vk">① 번호 붙이기</p><p class="vv">“고양이” → 15,342번 (토크나이저 → 토큰 ID)</p></div>
+<div class="verdict on"><p class="vk">② 줄 꺼내기</p><p class="vv">15,342번째 줄을 그대로 가져옴 (임베딩 테이블 조회)</p></div>
+<div class="verdict"><p class="vk">③ 표의 숫자</p><p class="vv">처음엔 무작위. 학습하며 비슷한 단어끼리 가까워짐</p></div>
+</div>
+</div>
+<p class="say">표 크기: 50,257줄 × 1,024차원 = 숫자 약 <span class="a">5,146만 개</span></p>
+<aside>번호를 붙이는 단계가 토크나이저, 줄을 꺼내는 표가 임베딩 표입니다. 단어 조각의 종류가 5만 개 정도로 정해져 있으니 이렇게 표를 미리 만들어 둘 수 있습니다.</aside>
+</section>

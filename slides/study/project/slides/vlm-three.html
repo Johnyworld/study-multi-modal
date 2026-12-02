@@ -1,0 +1,11 @@
+<section id="vlm-three">
+<div class="head"><p class="eyebrow">4회차 · 이미지를 LLM에 넣는 세 가지 방식</p><h2>어디에 넣느냐의 차이입니다</h2></div>
+<table class="tbl">
+<tr class="hd"><th style="width:20%">방식</th><th style="width:34%">이미지가 들어가는 자리</th><th style="width:20%">대표 모델</th><th style="width:26%">특징</th></tr>
+<tr class="hl"><td>앞에 붙이기</td><td>프로젝터를 거친 이미지 토큰을 텍스트 토큰 앞에 이어 붙임</td><td>LLaVA, InternVL</td><td>구조가 단순. 이미지 토큰만큼 컨텍스트를 씀</td></tr>
+<tr><td>Cross-attention</td><td>LLM 층 사이에 이미지만 보는 Attention 층을 끼움 (Q는 텍스트, K·V는 이미지)</td><td>Flamingo, Llama 3.2 Vision</td><td>기존 LLM을 고정해 텍스트 능력 유지</td></tr>
+<tr><td>Native</td><td>처음부터 이미지와 텍스트를 함께 학습</td><td>Chameleon</td><td>한 모델로 이미지 생성까지. 학습 비용 큼</td></tr>
+</table>
+<div class="note"><x-icon name="Lock"></x-icon><p class="x">GPT-4o와 Gemini는 공식 설명에서 ‘하나의 모델로 처음부터 여러 모달리티를 함께 처리’한다고 밝혔습니다. 내부 구조는 공개되지 않았으므로 어느 칸이라고 단정할 수 없습니다.</p></div>
+<aside>Flamingo는 이미지를 토큰 64개로 줄여 cross-attention으로 넣습니다. Chameleon은 이미지를 이산 토큰으로 바꿔 단어와 같은 어휘에 넣습니다.</aside>
+</section>

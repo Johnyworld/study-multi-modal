@@ -1,0 +1,11 @@
+<section id="clip-answers" class="alt">
+<div class="head"><p class="eyebrow">3회차 확인 질문 · 해설</p><h2>네 문제의 핵심 답</h2></div>
+<table class="tbl">
+<tr class="hd"><th style="width:10%">질문</th><th style="width:90%">핵심 답</th></tr>
+<tr><td>Q1</td><td>4×4 = 16칸. 정답(대각선) 4칸, 오답 12칸. 오답이 많을수록 구분 연습이 많아집니다.</td></tr>
+<tr><td>Q2</td><td>‘고양이’를 “a photo of a cat” 문장으로 만들어 텍스트 벡터로 바꾸고, 이미지 벡터와 가장 가까운 문장을 고릅니다. 분류 = 가장 가까운 벡터 찾기.</td></tr>
+<tr class="hl"><td>Q3</td><td>바꿀 것: 임베딩 모델 (이미지 색인은 CLIP 이미지 인코더, 질문은 CLIP 텍스트 인코더). 그대로: 벡터 DB, 코사인, Top-k.</td></tr>
+<tr class="hl"><td>Q4</td><td>이미지 전체가 벡터 하나로 압축되어 개수와 위치가 한 점에 뭉개집니다. 학습할 때도 같은 배치 안 다른 사진과만 구분하면 되므로 개수나 위치까지 따질 일이 드뭅니다.</td></tr>
+</table>
+<aside>Q2는 학습 데이터(웹 캡션)가 아니라 추론 방법(문장 만들기 → 가장 가까운 것)을 묻는 질문이었습니다.</aside>
+</section>

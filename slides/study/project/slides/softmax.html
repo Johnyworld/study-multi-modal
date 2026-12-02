@@ -1,0 +1,11 @@
+<section id="softmax">
+<div class="head"><p class="eyebrow">계산 2/3 · softmax</p><h2>점수를 합계 1인 비율로 바꿉니다</h2></div>
+<div class="given"><p class="g">q = [2, 0]</p><p class="g">k1 = [1, 0]   v1 = [10, 0]</p><p class="g">k2 = [0, 1]   v2 = [0, 10]</p></div>
+<div class="calc">
+<p class="l">① e^점수   e² = 7.389,  e⁰ = 1</p>
+<p class="l">② 합계     7.389 + 1 = 8.389</p>
+<p class="r">③ 나누기   7.389 / 8.389 = 0.881,  1 / 8.389 = 0.119</p>
+</div>
+<div class="bar"><div class="a"><p class="lbl">k1 · 88.1%</p></div><div class="b"><p class="lbl">11.9%</p></div></div>
+<aside>e를 씌우면 음수도 양수가 되고 점수 차이가 더 벌어집니다. 전체 합으로 나누면 합계 1인 비율이 됩니다. 파란 부분이 k2의 몫입니다.</aside>
+</section>

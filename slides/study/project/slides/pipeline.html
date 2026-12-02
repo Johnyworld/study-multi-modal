@@ -1,0 +1,12 @@
+<section id="pipeline">
+<div class="head"><p class="eyebrow">2회차 · 전체 흐름</p><h2>패치 196개 + CLS 1개 = 토큰 197개</h2></div>
+<div class="steps">
+<div class="step"><p class="k">① 224×224×3 이미지를 16×16으로 자르기</p><p class="v">196 × 768 (숫자)</p></div>
+<div class="step"><p class="k">② 선형 변환 E</p><p class="v">196 × 768 (벡터)</p></div>
+<div class="step"><p class="k">③ 맨 앞에 CLS 토큰 추가</p><p class="v">197 × 768</p></div>
+<div class="step"><p class="k">④ 위치 임베딩 더하기</p><p class="v">197 × 768</p></div>
+<div class="step hl"><p class="k">⑤ Transformer 12층 (1회차와 같음)</p><p class="v">CLS 출력 = 이미지 하나당 벡터 하나</p></div>
+</div>
+<div class="note"><x-icon name="Link"></x-icon><p class="x">CLS는 이미지 전체를 요약해 오는 자리입니다. RAG 임베딩 모델의 pooling처럼 ‘하나 = 벡터 하나’를 만듭니다. 4회차 LLaVA는 패치 토큰을 전부 LLM에 넘깁니다.</p></div>
+<aside>ViT가 새로 만든 것은 이미지를 벡터 여러 개로 바꾸는 입구 하나뿐입니다. 위치 임베딩은 1차원 번호로 학습했는데도 같은 행, 같은 열끼리 비슷해져 2D 구조를 스스로 배웠습니다. 논문에서는 CLS 대신 패치 출력 평균을 써도 비슷하게 동작했다고 보고했습니다.</aside>
+</section>

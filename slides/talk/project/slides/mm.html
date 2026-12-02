@@ -1,0 +1,11 @@
+<section id="mm" class="alt">
+<div class="head"><p class="eyebrow">시작하기 전에 · 멀티모달 (Multimodal)</p><h2>멀티모달 = 여러 종류의 데이터를 함께 다루기</h2></div>
+<div class="cards">
+<div class="card in" style="--i:0"><p class="t">글 · Text</p><p class="h">단어 조각</p><p class="d">문서, 채팅. RAG에서 다뤄 본 것</p></div>
+<div class="card on in" style="--i:1"><p class="t">이미지 · Image</p><p class="h">픽셀 조각</p><p class="d">사진, 스크린샷, 차트. 오늘의 주제</p></div>
+<div class="card in" style="--i:2"><p class="t">소리 · Audio</p><p class="h">짧은 시간 조각</p><p class="d">음성, 음악. 예: 30초 → 조각 1,500개</p></div>
+<div class="card in" style="--i:3"><p class="t">영상 · Video</p><p class="h">프레임 × 픽셀 조각</p><p class="d">동영상. 시간 축이 더해져 가장 비쌈</p></div>
+</div>
+<div class="note in" style="--i:4"><x-icon name="Lightbulb"></x-icon><p class="x">종류가 달라도 순서는 같습니다: <b>잘게 나누기 → 숫자 묶음 → 토큰</b>. 오늘은 이미지로 이 원리를 봅니다.</p></div>
+<aside>모달리티(modality)는 데이터의 종류를 말하고, 멀티모달은 여러 종류를 함께 다룬다는 뜻입니다. 글, 이미지, 소리, 영상 외에 PDF, 표, 센서 데이터도 있습니다. 종류마다 조각 내는 법만 다를 뿐, 잘게 나눠 숫자 묶음으로 바꾸고 토큰으로 LLM에 넣는 흐름은 같습니다. 예를 들어 음성 모델 Whisper는 30초 소리를 주파수 그림(스펙트로그램)으로 바꾼 뒤 짧은 시간 조각 1,500개로 처리합니다. 영상은 모든 프레임을 넣으면 토큰이 너무 많아 1초에 1장처럼 골라 씁니다. 모델마다 받는 종류가 다릅니다. Claude는 글, 이미지, PDF를 받고, GPT-4o와 Gemini는 소리와 영상까지 받는다고 밝혔습니다(지원 범위는 바뀔 수 있으니 공식 문서 확인). 오늘 이미지에 집중하는 이유는 실무에서 가장 많이 쓰고(스크린샷, 문서, 차트) 원리를 보여 주기 가장 쉬워서입니다. 이미지로 원리를 잡으면 소리와 영상은 ‘조각 내는 법만 다르다’로 넘어갈 수 있습니다.</aside>
+</section>

@@ -1,0 +1,15 @@
+<section id="clip-loss">
+<div class="head"><p class="eyebrow">3회차 · 손실과 temperature</p><h2>정답 확률을 올리고, 차이는 크게 봅니다</h2></div>
+<div class="calc">
+<p class="l">고양이 행 [0.8, 0.5, 0.1] → softmax → 정답 캡션의 확률</p>
+<p class="r">손실 = −ln(정답 확률)     확률 1이면 손실 0</p>
+<p class="c">가로(이미지→텍스트)와 세로(텍스트→이미지) 양방향 평균 = InfoNCE, 즉 N지선다 객관식</p>
+</div>
+<table class="tbl">
+<tr class="hd"><th style="width:22%">유사도에 곱하는 값</th><th style="width:34%">softmax 입력</th><th style="width:22%">정답 확률</th><th style="width:22%">손실</th></tr>
+<tr><td>× 1</td><td>[0.8, 0.5, 0.1]</td><td>0.45</td><td>0.81</td></tr>
+<tr class="hl"><td>× 10</td><td>[8, 5, 1]</td><td>0.95</td><td>0.05</td></tr>
+</table>
+<p class="small">곱하는 값 = 1 / temperature. 유사도는 같아도 이 값에 따라 ‘충분히 구분했다’의 기준이 달라집니다. CLIP은 이 값도 학습하며 최대 100으로 제한합니다.</p>
+<aside>1회차 √d 스케일링과 같은 계열의 장치입니다. √d는 너무 커진 점수를 줄이고, temperature는 −1~1 범위라 너무 작은 유사도를 키웁니다.</aside>
+</section>

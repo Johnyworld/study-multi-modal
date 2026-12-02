@@ -1,0 +1,14 @@
+<section id="tips">
+<p class="eyebrow">03 실무 · 프롬프트</p>
+<h2 class="title">이미지 프롬프트 체크리스트</h2>
+<div class="grid3">
+<div class="card"><p class="lbl mono">01</p><h3 class="ct">이미지 먼저, 질문은 뒤에</h3><p class="cd">긴 문서처럼 이미지도 앞에 둘 때 결과가 가장 좋습니다</p></div>
+<div class="card"><p class="lbl mono">02</p><h3 class="ct">필요한 만큼만 해상도</h3><p class="cd">미리 줄이거나 잘라 보내면 비용과 지연이 함께 줄어듭니다</p></div>
+<div class="card"><p class="lbl mono">03</p><h3 class="ct">여러 장이면 이름 붙이기</h3><p class="cd">“Image 1:”, “Image 2:”처럼 라벨을 달아 구분합니다</p></div>
+<div class="card"><p class="lbl mono">04</p><h3 class="ct">구조화 출력으로 받기</h3><p class="cd">JSON 스키마로 받아 코드에서 바로 검증합니다</p></div>
+<div class="card"><p class="lbl mono">05</p><h3 class="ct">크롭 도구 주기</h3><p class="cd">모델이 영역을 확대해 다시 보게 하면 정확도가 오릅니다</p></div>
+<div class="card"><p class="lbl mono">06</p><h3 class="ct">과한 압축은 피하기</h3><p class="cd">JPEG를 여러 번 압축하면 글자가 깨집니다</p></div>
+</div>
+<p class="note">출처: Claude Vision 문서와 모델 가이드의 권장 사항을 정리했습니다.</p>
+<aside>API로 이미지를 다룰 때 바로 적용할 수 있는 여섯 가지입니다. 1, 이미지를 먼저 넣고 질문을 뒤에 씁니다. 공식 문서가 권장하는 구조입니다. 2, 해상도는 작업에 필요한 만큼만. 차트의 대략적인 추세를 보는 데 4K가 필요하지 않습니다. 3, 이미지를 여러 장 넣을 때는 ‘Image 1:’, ‘Image 2:’처럼 텍스트 라벨을 앞에 달면 모델이 헷갈리지 않습니다. 4, 결과를 자유 문장으로 받지 말고 JSON 스키마로 받으세요. 데모 2번이 이 방식입니다. 코드에서 필드 단위로 검증할 수 있어서 파이프라인에 넣기 좋습니다. 5, 복잡한 이미지라면 모델에게 영역을 잘라서 확대해 보는 도구를 주면 효과가 큽니다. 최신 모델은 스스로 확대해 보면서 검증하는 데 능숙합니다. 6, 용량을 줄이려고 JPEG 압축을 여러 번 걸면 글자가 깨져서 오히려 정확도가 떨어집니다. 실제로 보내는 이미지를 눈으로 한번 확인하는 습관이 좋습니다.</aside>
+</section>

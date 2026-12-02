@@ -1,0 +1,22 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-11-25T09:00:00Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "멀티모달 AI 스터디",
+  "cover": "cover",
+  "order": ["cover", "agenda", "why", "question", "transformer", "attention", "vit", "clip", "clip-uses", "vlm", "training", "variants", "cost", "limits", "tips", "mm-rag", "demo", "summary", "discussion", "refs"],
+  "sections": {
+    "s0": { "description": "도입: 오늘의 흐름과 멀티모달이 쓰이는 곳", "start": "cover" },
+    "s1": { "description": "원리: 텍스트 처리 복습부터 ViT, CLIP, VLM 구조와 학습까지", "start": "question" },
+    "s2": { "description": "실무: 이미지 토큰 비용, 약점, 프롬프트 팁, 멀티모달 RAG", "start": "cost" },
+    "s3": { "description": "데모, 요약, 논의 주제와 참고 자료", "start": "demo" }
+  },
+  "faces": {
+    "ibm-plex-sans-kr": { "family": "IBM Plex Sans KR", "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" },
+    "ibm-plex-mono": { "family": "IBM Plex Mono", "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" }
+  },
+  "designSystems": [
+    { "title": "Flare", "namespace": "flare", "artifact": "https://claude.ai/artifact/UyFxTuBNWaEo1paAeEZKcs", "version": "1795566440-1091", "copiedAt": "2026-11-25T09:00:00Z" }
+  ]
+}

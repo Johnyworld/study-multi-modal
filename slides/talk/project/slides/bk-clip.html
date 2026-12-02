@@ -1,0 +1,13 @@
+<section id="bk-clip" class="alt">
+<div class="head"><p class="eyebrow">백업 ② · 3장 더 깊이</p><h2>짝 맞추기 점수는 이렇게 매깁니다</h2></div>
+<table class="tbl">
+<tr class="hd"><th style="width:28%">항목</th><th style="width:72%">내용</th></tr>
+<tr><td>데이터</td><td>인터넷의 사진-설명 4억 쌍. 사람이 붙인 라벨 없음 (자연어 지도 학습)</td></tr>
+<tr><td>한 번에 보는 쌍</td><td>32,768쌍. 표의 칸은 32,768 × 32,768, 정답은 대각선뿐</td></tr>
+<tr class="hl"><td>학습 방법</td><td>대조 학습(InfoNCE): 정답 칸 점수의 비율이 커지도록. 사진 기준, 글 기준 양쪽으로</td></tr>
+<tr><td>temperature</td><td>점수 차이를 키워 주는 배율. 학습으로 정하며 최대 100</td></tr>
+<tr><td>제로샷 분류</td><td>“a photo of a cat” 같은 문장을 만들고 가장 가까운 문장을 고름. ImageNet 76.2%</td></tr>
+</table>
+<p class="tag">출처: Radford 외, Learning Transferable Visual Models From Natural Language Supervision (2021)</p>
+<aside>오답이 많을수록 구분 연습이 많아집니다. 그래서 배치를 크게 잡았습니다.</aside>
+</section>

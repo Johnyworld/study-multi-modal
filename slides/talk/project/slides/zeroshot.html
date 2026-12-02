@@ -1,0 +1,15 @@
+<section id="zeroshot">
+<div class="head"><p class="eyebrow">3장 · 그림과 글을 같은 지도에</p><h2>분류도 ‘사진과 가장 가까운 문장 찾기’가 됩니다</h2></div>
+<div class="flow">
+<div class="node in" style="--i:0"><p class="nt">라벨을 문장으로</p><p class="ns">“a photo of a cat”<br>“a photo of a dog”</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="node in" style="--i:1"><p class="nt">문장마다 숫자 묶음</p><p class="ns">CLIP의 텍스트 인코더 (Text Encoder)</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="node on in" style="--i:2"><p class="nt">사진과 가장 가까운 문장</p><p class="ns">= 정답 라벨</p></div>
+</div>
+<div class="cards">
+<div class="card on in" style="--i:3"><p class="t">ImageNet 정확도</p><p class="num">76.2%</p><p class="d">ImageNet 사진으로 따로 학습하지 않고 낸 결과 (제로샷)</p></div>
+<div class="card in" style="--i:4"><p class="t">라벨을 바꾸려면</p><p class="h">문장만 바꾸면 됩니다</p><p class="d">다시 학습할 필요가 없습니다. RAG에서 문서만 바꾸는 것과 비슷합니다.</p></div>
+</div>
+<aside>76.2%는 ImageNet으로 직접 학습한 ResNet-50과 비슷한 수준입니다(CLIP 논문의 가장 큰 모델 기준).</aside>
+</section>

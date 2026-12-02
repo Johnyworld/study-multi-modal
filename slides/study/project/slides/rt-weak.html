@@ -1,0 +1,12 @@
+<section id="rt-weak">
+<div class="head"><p class="eyebrow">5회차 · 약점을 원리로 설명하기</p><h2>약점은 패치와 ‘생성’에서 나옵니다</h2></div>
+<table class="tbl">
+<tr class="hd"><th style="width:14%">약점</th><th style="width:50%">원리</th><th style="width:36%">대처</th></tr>
+<tr><td>작은 글씨</td><td>글자가 28px보다 작으면 여러 글자가 토큰 하나에 섞임. 자동 축소되면 더 작아짐</td><td>필요한 부분을 잘라 확대해서 보내기</td></tr>
+<tr><td>개수</td><td>세는 전용 장치가 없음. 작은 물체 여러 개가 한 패치에 들어가거나 여러 패치에 걸침</td><td>영역을 나눠 묻거나 검출 도구 사용</td></tr>
+<tr><td>좌표</td><td>위치는 위치 임베딩으로만 알고, 좌표는 텍스트로 생성. 기준은 축소된 이미지</td><td>축소 비율로 환산하고 결과 검증</td></tr>
+<tr class="hl"><td>환각</td><td>LLM은 그럴듯한 다음 토큰을 생성. 시각 근거가 약하면 언어 습관이 빈칸을 채움</td><td>근거 위치를 함께 묻고 원본 확인</td></tr>
+<tr><td>회전 · 흐림</td><td>패치 모양이 학습 때 많이 본 모양과 달라짐</td><td>바로 세운 선명한 원본 사용</td></tr>
+</table>
+<aside>공식 문서의 Limitations 항목(저품질 · 회전 · 200px 미만 이미지, 근사적인 좌표, 많은 작은 물체 세기)과 대응합니다. 원리 설명은 일반 VLM 기준의 해석입니다.</aside>
+</section>

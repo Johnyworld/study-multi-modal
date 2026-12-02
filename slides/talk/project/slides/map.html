@@ -1,0 +1,34 @@
+<section id="map" class="alt">
+<div class="head"><p class="eyebrow">3장 · 그림과 글을 같은 지도에</p><h2>사진과 그 설명이 지도의 가까운 자리에</h2></div>
+<div class="mapwrap">
+<div class="map">
+<svg aria-label="지도 위에 사진 점과 설명 점이 쌍으로 가까이 모여 있는 그림: 고양이, 바다, 자동차" width="1000" height="600" viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="1000" height="600" rx="20" fill="#FFFDF8" stroke="#D3CEC2" stroke-width="2"/>
+<g stroke="#D3CEC2" stroke-width="2" stroke-dasharray="6 10">
+<line x1="0" y1="200" x2="1000" y2="200"/><line x1="0" y1="400" x2="1000" y2="400"/>
+<line x1="333" y1="0" x2="333" y2="600"/><line x1="666" y1="0" x2="666" y2="600"/>
+</g>
+<circle cx="150" cy="150" r="22" fill="#A8481A"/><circle cx="230" cy="200" r="22" fill="#2F6FB5"/>
+<circle cx="720" cy="120" r="22" fill="#A8481A"/><circle cx="800" cy="170" r="22" fill="#2F6FB5"/>
+<circle cx="560" cy="430" r="22" fill="#A8481A"/><circle cx="640" cy="480" r="22" fill="#2F6FB5"/>
+</svg>
+<p class="lbl img" style="left:60px; top:84px">고양이 사진</p>
+<p class="lbl txt" style="left:262px; top:184px">“고양이”</p>
+<p class="lbl img" style="left:630px; top:54px">바다 사진</p>
+<p class="lbl txt" style="left:832px; top:154px">“바다”</p>
+<p class="lbl img" style="left:430px; top:364px">자동차 사진</p>
+<p class="lbl txt" style="left:672px; top:464px">“자동차”</p>
+</div>
+<div class="side">
+<div class="card on"><p class="t">CLIP · OpenAI, 2021</p><p class="h">그림·글을 한 지도에</p><p class="d">공유 임베딩 공간 (Joint Embedding Space)</p></div>
+<div class="data in" style="--i:1">
+<p class="dl">가까운지 재는 법 · 코사인 유사도 (Cosine Similarity) · RAG와 같은 계산</p>
+<p class="dv on">고양이 사진 ↔ “고양이”  0.31</p>
+<p class="dv">고양이 사진 ↔ “바다”    0.14</p>
+<p class="dv">고양이 사진 ↔ “자동차”  0.12</p>
+<p class="dl">점수가 가장 높은 짝 = 가장 가까운 자리. 짝끼리 당기도록 학습한 결과입니다 (다음 장).</p>
+</div>
+</div>
+</div>
+<aside>주황 점은 사진, 파랑 점은 설명 글입니다. 지도 위의 자리는 곧 숫자 묶음(벡터)이고, 가까운지는 두 숫자 묶음의 방향이 얼마나 비슷한지를 계산한 코사인 유사도로 잽니다. RAG에서 질문과 문서를 비교하던 계산과 같습니다. 점이 완전히 겹치는 게 아니라 후보 중 가장 가깝다는 뜻이고, 실제 CLIP 점수도 0.1~0.3대라 차이가 크지 않습니다. 화면의 점수는 설명용 예시입니다. 처음부터 가까운 게 아니라, 짝인 사진과 설명은 당기고 나머지는 밀어내는 대조 학습(Contrastive Learning)을 4억 쌍으로 반복한 결과입니다. 그래서 글로 그림을 찾을 수 있습니다. RAG에서 비슷한 문장끼리 가까웠던 것처럼, CLIP에서는 사진과 그 설명이 가깝습니다. 2장까지는 그림 숫자와 글 숫자가 서로 다른 지도에 있어서 비교할 수 없었습니다.</aside>
+</section>

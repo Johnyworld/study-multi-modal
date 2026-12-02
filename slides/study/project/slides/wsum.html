@@ -1,0 +1,17 @@
+<section id="wsum">
+<div class="head"><p class="eyebrow">계산 3/3 · 가중합</p><h2>비율대로 섞으면 끝입니다</h2></div>
+<div class="given"><p class="g">q = [2, 0]</p><p class="g">k1 = [1, 0]   v1 = [10, 0]</p><p class="g">k2 = [0, 1]   v2 = [0, 10]</p></div>
+<div class="row">
+<div class="calc" style="flex:1">
+<p class="l">0.881 × [10, 0] = [8.81, 0]</p>
+<p class="l">0.119 × [0, 10] = [0, 1.19]</p>
+<p class="r">더하면 = [8.81, 1.19]</p>
+<p class="c">성적 가중평균(중간 30% + 기말 70%)과 같은 방식</p>
+</div>
+<div class="col" style="width:600px">
+<div class="card on"><p class="t">Attention 결과</p><p class="vec">[8.81, 1.19]</p><p class="d">k2의 정보도 조금 남습니다.</p></div>
+<div class="card"><p class="t">RAG Top-1이었다면</p><p class="vec">[10, 0]</p><p class="d">1등만 가져와 k2 정보는 사라집니다.</p></div>
+</div>
+</div>
+<aside>대부분은 가장 관련 있는 쪽을 보되 나머지도 조금씩 섞는 것이 Attention과 Top-k 검색의 차이입니다.</aside>
+</section>

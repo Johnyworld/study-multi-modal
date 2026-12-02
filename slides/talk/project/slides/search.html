@@ -1,0 +1,24 @@
+<section id="search" class="alt" style="gap:40px">
+<div class="head"><p class="eyebrow">3장 · 그림과 글을 같은 지도에</p><h2>RAG에서 한 칸만 바꾸면 이미지 검색</h2></div>
+<div class="lanes tight" style="gap:16px">
+<div class="lane in" style="--i:0; opacity:0.55"><p class="lb" style="color:var(--soft)">기존 RAG</p><p style="font-size:30px; color:var(--ink)">문서 → <b>텍스트 임베딩 모델</b> → 벡터 DB → 가까운 문서</p></div>
+<div class="lane in" style="--i:0"><p class="lb">미리<br>(색인)</p>
+<div class="node"><p class="nt">이미지 수천 장</p><p class="ns">스크린샷, 다이어그램</p></div><x-shape kind="arrow-right"></x-shape>
+<div class="node on"><p class="nt">CLIP 그림 쪽</p><p class="ns">이미지 인코더 · 여기만 바뀜</p></div><x-shape kind="arrow-right"></x-shape>
+<div class="node"><p class="nt">벡터 DB에 저장</p><p class="ns">RAG와 그대로</p></div></div>
+<div class="lane in" style="--i:1"><p class="lb">질문할 때<br>(검색)</p>
+<div class="node"><p class="nt">“회원가입 화면”</p><p class="ns">글로 묻기</p></div><x-shape kind="arrow-right"></x-shape>
+<div class="node on"><p class="nt">CLIP 글 쪽</p><p class="ns">텍스트 인코더 · 여기만 바뀜</p></div><x-shape kind="arrow-right"></x-shape>
+<div class="node"><p class="nt">가장 가까운 이미지</p><p class="ns">Top-k · 코사인 유사도</p></div></div>
+</div>
+<div class="two" style="align-items:stretch; gap:40px">
+<div class="data in" style="--i:2; flex:1">
+<p class="dl">“회원가입 화면” 검색 결과 (예시)</p>
+<p class="dv on">signup.png    0.29</p>
+<p class="dv">login.png     0.27</p>
+<p class="dl">둘 다 ‘입력창 있는 화면’이라 점수가 비슷</p>
+</div>
+<div class="card on in" style="--i:3; flex:1"><p class="t">약한 것 · 4장에서 해결</p><p class="h">몇 개, 어디에, 무슨 글씨</p><p class="d">묶음 <b>하나</b>로 요약해서 작은 차이가 묻힘</p></div>
+</div>
+<aside>맨 위 흐린 줄이 기존 RAG이고, 아래 두 줄과 비교하면 강조된 칸만 다릅니다. RAG 파이프라인과 비교하면 임베딩 모델 한 칸만 CLIP으로 바뀝니다. 미리 해 두는 색인(Indexing) 단계에서는 이미지마다 CLIP의 그림 쪽(이미지 인코더)으로 숫자 묶음을 만들어 벡터 DB에 넣습니다. 질문할 때(검색, Retrieval)는 글 질문을 CLIP의 글 쪽(텍스트 인코더)으로 숫자 묶음으로 만들고, 코사인 유사도로 가장 가까운 이미지 Top-k를 꺼냅니다. 두 쪽이 같은 지도를 쓰도록 함께 학습됐으니, 색인과 검색에 반드시 같은 CLIP 모델을 써야 합니다. 질문을 이미지로 넣으면 ‘이 스크린샷과 비슷한 화면’ 찾기도 됩니다. 아래 점수는 설명용 예시입니다. 회원가입과 로그인 화면이 비슷한 점수를 받는 건, 묶음 하나에는 ‘입력창이 있는 화면’ 같은 전체 인상이 담기고 버튼 글씨 같은 작은 차이는 묻히기 때문입니다. 이 약점은 4장에서 조각 전부를 LLM에 넘기는 방식으로 풉니다.</aside>
+</section>

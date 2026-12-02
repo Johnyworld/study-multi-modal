@@ -1,0 +1,14 @@
+<section id="vlm-rag">
+<div class="head"><p class="eyebrow">4회차 · RAG와 연결</p><h2>VLM의 프롬프트는 RAG의 프롬프트와 같은 모양입니다</h2></div>
+<table class="tbl">
+<tr class="hd"><th style="width:20%">자리</th><th style="width:40%">RAG</th><th style="width:40%">VLM (앞에 붙이기)</th></tr>
+<tr><td>앞부분</td><td>검색한 문서 청크 (텍스트 토큰)</td><td>이미지 토큰 576개</td></tr>
+<tr><td>뒷부분</td><td>사용자 질문</td><td>사용자 질문</td></tr>
+<tr class="hl"><td>LLM이 하는 일</td><td>Attention으로 문서를 참고해 답</td><td>Attention으로 이미지를 참고해 답</td></tr>
+</table>
+<div class="cards">
+<div class="card"><p class="t">3회차 CLIP 검색과의 차이</p><p class="d">CLIP은 이미지를 벡터 1개로 비교만 합니다. VLM은 패치 576개를 LLM이 직접 읽으므로 “몇 개, 어디에”를 물을 수 있습니다.</p></div>
+<div class="card on"><p class="t">같은 고민</p><p class="d">RAG에서 청크를 많이 넣으면 비싸고 느리듯, 이미지도 토큰이 많을수록 비쌉니다.</p></div>
+</div>
+<aside>5회차 멀티모달 RAG 전략 B(VLM으로 캡션 생성)는 이 VLM을 색인 단계에 쓰는 방법입니다.</aside>
+</section>

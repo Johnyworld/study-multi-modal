@@ -1,0 +1,25 @@
+<section id="clip-arch">
+<div class="head"><p class="eyebrow">3회차 · 구조</p><h2>인코더 두 개, 같은 크기의 벡터 두 개</h2></div>
+<div class="lanes">
+<div class="lane">
+<div class="box"><p class="bt">이미지</p><p class="bs">고양이 사진</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="box"><p class="bt">이미지 인코더</p><p class="bs">ViT (2회차)</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="box"><p class="bt">선형 변환 + 정규화</p><p class="bs">같은 차원, 길이 1</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="box on"><p class="bt">이미지 벡터</p><p class="bs">공유 공간</p></div>
+</div>
+<div class="lane">
+<div class="box"><p class="bt">캡션</p><p class="bs">“고양이 사진”</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="box"><p class="bt">텍스트 인코더</p><p class="bs">Transformer (1회차)</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="box"><p class="bt">선형 변환 + 정규화</p><p class="bs">같은 차원, 길이 1</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="box on"><p class="bt">텍스트 벡터</p><p class="bs">공유 공간</p></div>
+</div>
+</div>
+<div class="note"><x-icon name="Globe"></x-icon><p class="x">학습 데이터: 웹에서 모은 (이미지, 캡션) 4억 쌍. 사람이 붙인 라벨이 아니라 원래 있던 설명 문장을 그대로 씁니다. 길이가 1이므로 두 벡터의 내적 = 코사인 유사도.</p></div>
+<aside>논문에서 가장 좋았던 이미지 인코더는 ViT-L/14입니다. ResNet 기반 버전도 함께 실험했습니다.</aside>
+</section>

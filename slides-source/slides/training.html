@@ -1,0 +1,16 @@
+<section id="training">
+<p class="eyebrow">02 원리 · 학습</p>
+<h2 class="title">학습은 두 단계로 나눕니다</h2>
+<div class="grid2">
+<div class="card"><p class="lbl">1단계 · 정렬 (Alignment)</p><h3 class="ct">이미지 벡터를 ‘단어’로 통역하기</h3>
+<div class="pills"><p class="pill pill-gray">비전 인코더 · 고정</p><p class="pill pill-good">프로젝터 · 학습</p><p class="pill pill-gray">LLM · 고정</p></div>
+<p class="kv"><b>데이터</b>  이미지-캡션 쌍</p>
+<p class="kv"><b>목표</b>  이미지를 보고 캡션을 맞히도록 프로젝터만 조정</p></div>
+<div class="card card-key"><p class="lbl">2단계 · 시각 지시 튜닝 (Visual Instruction Tuning)</p><h3 class="ct">이미지를 보고 지시 따르기</h3>
+<div class="pills"><p class="pill pill-gray">비전 인코더 · 고정</p><p class="pill pill-good">프로젝터 · 학습</p><p class="pill pill-good">LLM · 학습</p></div>
+<p class="kv"><b>데이터</b>  “이 사진에서 이상한 점은?” 같은 이미지 대화</p>
+<p class="kv"><b>목표</b>  질문에 맞게 답하도록 프로젝터와 LLM을 함께 조정</p></div>
+</div>
+<div class="band"><p class="band-t"><b>왜 나눌까요?</b> 처음부터 전부 학습하면 비쌉니다. 잘 학습된 부품을 재사용하고, 연결부부터 맞춘 뒤 전체를 다듬습니다.</p></div>
+<aside>LLaVA의 학습은 두 단계입니다. 1단계는 정렬입니다. 비전 인코더와 LLM은 얼려 두고 프로젝터만 학습합니다. 이미지-캡션 쌍을 넣고, LLM이 캡션을 맞히도록 프로젝터를 조정합니다. 통역사에게 단어장부터 외우게 하는 단계입니다. 2단계는 시각 지시 튜닝입니다. ‘이 사진에서 이상한 점은?’, ‘이 차트의 추세를 설명해 줘’ 같은 이미지 대화 데이터로 프로젝터와 LLM을 함께 학습합니다. 이제 단순히 묘사하는 게 아니라 지시를 따르는 법을 배웁니다. 텍스트 LLM이 사전학습 후 지시 튜닝을 거쳐 챗봇이 되는 것과 같은 흐름입니다. LLaVA 논문은 이 대화 데이터를 GPT-4로 생성했다는 점도 유명합니다. 왜 이렇게 나누냐면, 비용 때문입니다. 수십억 파라미터를 처음부터 다 학습하는 대신, 이미 똑똑한 부품을 재사용하고 작은 연결부부터 맞추면 훨씬 적은 자원으로 쓸 만한 모델이 나옵니다.</aside>
+</section>

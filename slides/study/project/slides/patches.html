@@ -1,0 +1,20 @@
+<section id="patches" class="alt">
+<div class="head"><p class="eyebrow">2회차 · 이미지 토큰화</p><h2>16×16 패치로 바둑판처럼 자릅니다</h2></div>
+<div class="row">
+<svg aria-label="224×224 이미지를 가로 14칸, 세로 14칸 격자로 나눈 그림. 패치 하나가 강조되어 있음" width="518" height="518" viewBox="0 0 518 518" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="518" height="300" fill="#CFE0F2"/>
+<rect x="0" y="300" width="518" height="218" fill="#C7D7A8"/>
+<circle cx="390" cy="110" r="52" fill="#F2C46E"/>
+<path d="M0 300 L120 210 L230 290 L340 190 L518 300 Z" fill="#8FA7BF"/>
+<path d="M0 0V518M37 0V518M74 0V518M111 0V518M148 0V518M185 0V518M222 0V518M259 0V518M296 0V518M333 0V518M370 0V518M407 0V518M444 0V518M481 0V518M518 0V518M0 0H518M0 37H518M0 74H518M0 111H518M0 148H518M0 185H518M0 222H518M0 259H518M0 296H518M0 333H518M0 370H518M0 407H518M0 444H518M0 481H518M0 518H518" stroke="#1B1F2A" stroke-opacity="0.45" stroke-width="2" fill="none"/>
+<rect x="185" y="111" width="37" height="37" fill="#A8481A" fill-opacity="0.35" stroke="#A8481A" stroke-width="5"/>
+</svg>
+<div class="grow">
+<div class="stat"><p class="sv">224 ÷ 16 = 14</p><p class="sl">한 변의 패치 수</p></div>
+<div class="stat on"><p class="sv">14 × 14 = 196</p><p class="sl">패치(토큰) 수</p></div>
+<div class="stat"><p class="sv">16 × 16 × 3 = 768</p><p class="sl">패치 하나에 든 숫자 개수 (RGB)</p></div>
+<p class="small">패치 하나 = 단어 하나. 논문 제목 ‘An Image is Worth 16x16 Words’(2020)의 뜻입니다.</p>
+</div>
+</div>
+<aside>주황색 칸이 패치 하나입니다. 이 칸 안의 16×16 픽셀, RGB 3채널, 숫자 768개를 일렬로 펼친 것이 토큰 하나의 재료입니다.</aside>
+</section>

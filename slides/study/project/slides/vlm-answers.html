@@ -1,0 +1,11 @@
+<section id="vlm-answers" class="alt">
+<div class="head"><p class="eyebrow">4회차 확인 질문 · 해설</p><h2>네 문제의 핵심 답</h2></div>
+<table class="tbl">
+<tr class="hd"><th style="width:10%">질문</th><th style="width:90%">핵심 답</th></tr>
+<tr><td>Q1</td><td>CLIP 벡터를 LLM 단어 벡터 공간으로 옮기는 번역기. 없으면 차원(1024 vs 4096)도, 공간도 달라 LLM이 이미지 벡터를 읽을 수 없습니다.</td></tr>
+<tr class="hl"><td>Q2</td><td>처음 프로젝터는 무작위라 엉뚱한 벡터를 냅니다. 이때 LLM까지 학습하면 이미 배운 언어 능력이 망가집니다. 그래서 번역기부터 맞춥니다.</td></tr>
+<tr class="hl"><td>Q3</td><td>CLIP 검색은 이미지 = 벡터 1개. VLM은 패치 벡터 576개를 LLM이 하나하나 Attention으로 읽으므로 물체가 어느 패치에 몇 개 있는지 볼 수 있습니다.</td></tr>
+<tr class="hl"><td>Q4</td><td>Cross-attention. LLM은 그대로 얼려 두고 끼워 넣은 층만 학습합니다 (Llama 3.2 Vision). LLaVA는 2단계에서 LLM 자체를 고칩니다.</td></tr>
+</table>
+<aside>Q3의 핵심은 단어 벡터 공간으로 옮겼다는 점보다, 벡터 1개가 아니라 576개가 들어간다는 점입니다.</aside>
+</section>

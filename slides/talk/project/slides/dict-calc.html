@@ -1,0 +1,20 @@
+<section id="dict-calc" class="alt">
+<div class="head"><p class="eyebrow">2장 · 조각은 계산으로</p><h2>변환기는 이렇게 숫자 묶음을 만듭니다</h2></div>
+<div class="flow">
+<div class="node in" style="--i:0"><p class="nt">① 조각 하나</p><p class="ns">16 × 16 픽셀</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="node in" style="--i:1"><p class="nt">② 한 줄로 펴기</p><p class="ns">숫자 768개 · Flatten</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="node on in" style="--i:2"><p class="nt">③ 곱해서 더하기</p><p class="ns">1,024번 한꺼번에 · 행렬 곱</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="node in" style="--i:3"><p class="nt">④ 숫자 묶음</p><p class="ns">1,024차원 · 패치 임베딩</p></div>
+</div>
+<div class="data in" style="--i:4">
+<p class="dl">③ 확대 · 내적 (Dot Product): <span style="color:var(--onDark)">픽셀 색</span> × <span style="color:var(--accL)">가중치(학습된 값)</span>를 모두 더하면 → 숫자 묶음의 1번째 차원</p>
+<p class="dv">0.86 × <b style="color:var(--accL)">0.2</b>  +  0.91 × <b style="color:var(--accL)">(-0.1)</b>  +  0.96 × <b style="color:var(--accL)">0.5</b>  +  …  (768쌍 모두)  =  0.12</p>
+<p class="dl">2번째 차원은 다른 가중치로 다시 한 번. 1,024차원을 한꺼번에 계산하는 것이 행렬 곱 (Matrix Multiplication)입니다.</p>
+<p class="dv on">결과: [0.12, -0.58, 0.33, …] 1,024차원</p>
+</div>
+<div class="note in" style="--i:5"><x-icon name="Lightbulb"></x-icon><p class="x">196개 조각 모두 <b>같은 가중치</b>를 씁니다. 가중치는 처음엔 무작위이고, <b>학습하면서 맞춰집니다.</b></p></div>
+<aside>③이 핵심입니다. 픽셀 숫자 하나하나에 가중치를 곱해 모두 더하면, 숫자 묶음의 차원 하나가 나옵니다. 차원마다 가중치 세트가 따로 있어서 이 계산을 1,024번 하면 1,024차원이 채워집니다. 입력은 조각 크기에서 온 768개, 결과는 설계로 정한 1,024차원(ViT-Large)이라 서로 다릅니다. 가중치는 사람이 정하지 않습니다. 처음엔 무작위로 두고 학습(역전파)하면서 경계, 색, 질감 같은 쓸모 있는 특징을 뽑도록 고쳐집니다. 0.86, 0.91, 0.96은 앞에서 본 88번 조각 첫 픽셀(하늘색 220, 231, 244)을 0~1로 줄인 값입니다. 가중치와 결과 0.12는 설명용 예시입니다. 원래 용어로는 차원 하나의 값을 만드는 곱해서 더하기가 내적(Dot Product, 가중합)이고, 1,024차원을 한꺼번에 하는 것이 행렬 곱(Matrix Multiplication)입니다. 전체를 선형 투영(Linear Projection)이라고 부릅니다. 공식으로는 ‘W × 입력 + b’이고, b(바이어스)는 차원마다 마지막에 더하는 숫자 하나입니다. 실제 구현은 커널과 보폭이 16인 합성곱(Conv2d) 한 층과 같습니다. 결과에는 위치 번호(위치 임베딩)를 더해서 다음 단계로 보냅니다.</aside>
+</section>

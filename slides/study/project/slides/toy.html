@@ -1,0 +1,37 @@
+<section id="toy">
+<div class="head"><p class="eyebrow">2회차 · 직접 계산</p><h2>4×4 장난감 이미지로 따라가 봅니다</h2></div>
+<div class="row">
+<div class="col" style="width:320px">
+<svg aria-label="4×4 흑백 이미지. 위 두 줄은 0 0 1 1, 셋째 줄은 1 1 1 0, 넷째 줄은 0 0 1 0. 굵은 선이 2×2 패치 네 개로 나눔" width="320" height="320" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="320" height="320" fill="#FFFDF8"/>
+<rect x="0" y="0" width="80" height="80" fill="#1B1F2A"/>
+<rect x="80" y="0" width="80" height="80" fill="#1B1F2A"/>
+<rect x="0" y="80" width="80" height="80" fill="#1B1F2A"/>
+<rect x="80" y="80" width="80" height="80" fill="#1B1F2A"/>
+<rect x="240" y="160" width="80" height="80" fill="#1B1F2A"/>
+<rect x="0" y="240" width="80" height="80" fill="#1B1F2A"/>
+<rect x="80" y="240" width="80" height="80" fill="#1B1F2A"/>
+<rect x="240" y="240" width="80" height="80" fill="#1B1F2A"/>
+<path d="M80 0V320M240 0V320M0 80H320M0 240H320" stroke="#D3CEC2" stroke-width="2" fill="none"/>
+<path d="M160 0V320M0 160H320" stroke="#A8481A" stroke-width="8" fill="none"/>
+<rect x="2" y="2" width="316" height="316" stroke="#A8481A" stroke-width="4" fill="none"/>
+</svg>
+<p class="small">검정 = 0, 흰색 = 1<br>주황 선 = 2×2 패치 경계<br>P1 P2 / P3 P4</p>
+</div>
+<div class="grow">
+<table class="tbl" style="font-size:26px">
+<tr class="hd"><th style="width:22%">패치</th><th style="width:22%">펼친 값</th><th style="width:28%">[밝기, 위−아래]</th><th style="width:28%">해석</th></tr>
+<tr><td>P1 왼쪽 위</td><td>[0,0,0,0]</td><td>[0, 0]</td><td>어둡고 평평함</td></tr>
+<tr><td>P2 오른쪽 위</td><td>[1,1,1,1]</td><td>[1, 0]</td><td>밝고 평평함</td></tr>
+<tr class="hl"><td>P3 왼쪽 아래</td><td>[1,1,0,0]</td><td>[0.5, 1]</td><td>가로 경계 있음</td></tr>
+<tr><td>P4 오른쪽 아래</td><td>[1,0,1,0]</td><td>[0.5, 0]</td><td>세로 경계</td></tr>
+</table>
+<div class="calc">
+<p class="c">E의 열1 = 네 값의 평균(밝기), 열2 = 위 두 칸 평균 − 아래 두 칸 평균</p>
+<p class="l">P3 밝기   (1+1+0+0) / 4 = 0.5</p>
+<p class="r">P3 위−아래 (1+1)/2 − (0+0)/2 = 1</p>
+</div>
+</div>
+</div>
+<aside>실제 ViT에서는 E가 학습되며, 시각화해 보면 경계나 색 변화를 감지하는 패턴이 나타납니다. 선형 변환은 이 패치에 어떤 특징이 있는지 숫자로 뽑아내는 역할입니다.</aside>
+</section>

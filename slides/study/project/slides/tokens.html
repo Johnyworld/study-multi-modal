@@ -1,0 +1,12 @@
+<section id="tokens">
+<div class="head"><p class="eyebrow">1회차 · 토큰화와 임베딩</p><h2>글자는 ID가 되고, ID는 벡터가 됩니다</h2></div>
+<div class="steps">
+<div class="step"><p class="k">입력 텍스트</p><p class="v">"배가 아파서"</p></div>
+<div class="step"><p class="k">① 토크나이저로 자르기</p><p class="v">["배", "가", " 아파", "서"]</p></div>
+<div class="step"><p class="k">② 토큰 ID로 바꾸기</p><p class="v">[15234, 412, 8821, 377]</p></div>
+<div class="step"><p class="k">③ 임베딩 테이블 조회</p><p class="v">table[15234] → 숫자 768개짜리 벡터</p></div>
+<div class="step hl"><p class="k">결과</p><p class="v">4 × 768 행렬 = 토큰 하나당 벡터 하나</p></div>
+</div>
+<p class="small">조각과 ID는 예시입니다. 실제 값은 모델의 토크나이저마다 다릅니다. 테이블 크기 예: GPT-2 small은 50,257행 × 768열.</p>
+<aside>임베딩 테이블 조회는 계산이 아니라 배열 인덱싱입니다. table[ID] 한 줄입니다. 테이블 값은 학습으로 정해집니다.</aside>
+</section>

@@ -1,0 +1,23 @@
+<section id="dict-onehot">
+<div class="head"><p class="eyebrow">2장 · 사전과 변환기는 사실 한 가족</p><h2>사전 찾기도 사실은 ‘곱해서 더하기’입니다</h2></div>
+<div class="mats">
+<div class="mat in" style="--i:0">
+<p class="mt">단어: 한 줄만 1 → 그 줄을 <span style="color:var(--acc)">고르기</span></p>
+<div class="mr off"><p class="mw">× 0</p><p class="mn">고양이</p><p class="mc">0.8</p><p class="mc">0.1</p><p class="mc">0.3</p></div>
+<div class="mr off"><p class="mw">× 0</p><p class="mn">강아지</p><p class="mc">0.7</p><p class="mc">0.2</p><p class="mc">0.4</p></div>
+<div class="mr pick"><p class="mw">× 1</p><p class="mn">하늘</p><p class="mc">0.2</p><p class="mc">0.9</p><p class="mc">-0.3</p></div>
+<div class="mr off"><p class="mw">× 0</p><p class="mn">바다</p><p class="mc">0.1</p><p class="mc">0.8</p><p class="mc">0.5</p></div>
+<div class="mr res"><p class="mw">=</p><p class="mn">결과</p><p class="mc">0.2</p><p class="mc">0.9</p><p class="mc">-0.3</p></div>
+</div>
+<div class="mat on in" style="--i:1">
+<p class="mt">조각: 모든 줄에 값 → 비율대로 <span style="color:var(--acc)">섞기</span></p>
+<div class="mr" style="opacity:0.45"><p class="mw">× 0.1</p><p class="mn">1줄</p><p class="mc">0.8</p><p class="mc">0.1</p><p class="mc">0.3</p></div>
+<div class="mr" style="opacity:0.6"><p class="mw">× 0.2</p><p class="mn">2줄</p><p class="mc">0.7</p><p class="mc">0.2</p><p class="mc">0.4</p></div>
+<div class="mr pick"><p class="mw">× 0.6</p><p class="mn">3줄</p><p class="mc">0.2</p><p class="mc">0.9</p><p class="mc">-0.3</p></div>
+<div class="mr" style="opacity:0.45"><p class="mw">× 0.1</p><p class="mn">4줄</p><p class="mc">0.1</p><p class="mc">0.8</p><p class="mc">0.5</p></div>
+<div class="mr res"><p class="mw">=</p><p class="mn">결과</p><p class="mc">0.35</p><p class="mc">0.67</p><p class="mc">-0.02</p></div>
+</div>
+</div>
+<p class="say">왼쪽 숫자가 0과 1뿐이면 <span class="a">고르기(사전)</span>, 여러 값이 섞여 있으면 <span class="a">섞기(변환기)</span>. 계산 방법은 같습니다.</p>
+<aside>표 하나를 두 가지로 쓰는 장면입니다. 왼쪽 열의 숫자만큼 각 줄을 곱해서 모두 더합니다. 단어는 자기 번호 자리만 1이고 나머지는 0이라(원-핫 벡터, one-hot) 결과가 그 줄 그대로입니다. 그래서 실제로는 곱하지 않고 줄을 바로 꺼냅니다. 이게 사전 찾기(임베딩 테이블 조회)입니다. 그림 조각은 픽셀 값이 모든 자리에 있으니 모든 줄이 비율대로 섞입니다. 이게 변환기(선형 투영)입니다. 오른쪽 결과는 실제로 계산한 값입니다: 0.1×0.8 + 0.2×0.7 + 0.6×0.2 + 0.1×0.1 = 0.35. 실제 크기는 단어 쪽 50,257줄 × 1,024차원, 조각 쪽 768줄 × 1,024차원인데 4줄 × 3칸으로 줄였습니다. 실제 픽셀 입력은 비율처럼 합이 1이 되지는 않지만, ‘곱해서 더한다’는 점은 같습니다. 1장의 ‘RAG는 고르고 Attention은 섞는다’와 같은 대비입니다.</aside>
+</section>

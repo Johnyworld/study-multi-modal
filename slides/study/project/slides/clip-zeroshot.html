@@ -1,0 +1,13 @@
+<section id="clip-zeroshot">
+<div class="head"><p class="eyebrow">3회차 · 활용 ① 제로샷 분류</p><h2>분류를 ‘가장 비슷한 문장 찾기’로 바꿉니다</h2></div>
+<div class="steps">
+<div class="step"><p class="k">① 클래스 이름을 문장으로</p><p class="v">"a photo of a cat", "a photo of a dog", …</p></div>
+<div class="step"><p class="k">② 문장마다 텍스트 벡터</p><p class="v">CLIP 텍스트 인코더</p></div>
+<div class="step hl"><p class="k">③ 이미지 벡터와 가장 가까운 문장</p><p class="v">= 예측 클래스</p></div>
+</div>
+<div class="cards">
+<div class="card on"><p class="t">ImageNet 제로샷 정확도</p><p class="num">76.2%</p><p class="d">가장 큰 CLIP 모델. ImageNet 학습 데이터를 한 장도 쓰지 않음</p></div>
+<div class="card"><p class="t">비교 대상</p><p class="h">ImageNet으로 직접 학습한 ResNet-50과 비슷한 수준</p><p class="d">라벨 대신 웹 캡션으로 배운 결과</p></div>
+</div>
+<aside>클래스를 바꾸고 싶으면 문장만 바꾸면 됩니다. 다시 학습할 필요가 없습니다.</aside>
+</section>

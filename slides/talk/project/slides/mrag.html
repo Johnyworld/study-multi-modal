@@ -1,0 +1,10 @@
+<section id="mrag">
+<div class="head"><p class="eyebrow">5장 · 그래서 실무에서는 ③ 멀티모달 RAG</p><h2>그림이 섞인 문서를 검색하는 세 가지 길</h2></div>
+<div class="cards">
+<div class="card in" style="--i:0"><p class="t">A · 글자만 뽑기</p><p class="h">OCR로 텍스트를 뽑아 기존 RAG</p><p class="d">싸고 쉽지만 차트와 그림은 잃습니다.</p><p class="fix">글 위주 문서</p></div>
+<div class="card in" style="--i:1"><p class="t">B · 그림을 글로 설명</p><p class="h">VLM이 그림을 설명한 글로 검색</p><p class="d">차트의 의미까지 찾지만 색인 비용이 들고 설명이 틀릴 수 있습니다.</p><p class="fix">차트가 핵심인 문서</p></div>
+<div class="card on in" style="--i:2"><p class="t">C · 그림째 검색</p><p class="h">페이지를 그림 그대로 벡터로</p><p class="d">OCR 없이 레이아웃째 찾습니다. 답할 때는 VLM이 페이지를 봅니다.</p><p class="fix">스캔본 · 슬라이드</p></div>
+</div>
+<p class="say">정답은 하나가 아닙니다. <span class="a">섞어 써도 됩니다.</span></p>
+<aside>C의 예: CLIP(그림 하나에 벡터 하나), ColPali(페이지 조각마다 벡터). 어느 쪽이든 찾은 페이지 이미지를 답변 프롬프트에 넣으면 이미지 토큰 비용이 다시 듭니다.</aside>
+</section>

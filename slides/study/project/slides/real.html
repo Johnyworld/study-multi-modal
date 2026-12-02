@@ -1,0 +1,10 @@
+<section id="real">
+<div class="head"><p class="eyebrow">1회차 · 실제 모델에 더해지는 것</p><h2>네 가지가 더해져 실제 Transformer가 됩니다</h2></div>
+<div class="grid2">
+<div class="card"><p class="h">√d 스케일링</p><p class="d">점수를 √d로 나눕니다. d=768이면 내적이 너무 커져 softmax가 100:0으로 쏠리고 기울기가 사라집니다.</p></div>
+<div class="card"><p class="h">멀티 헤드</p><p class="d">Attention을 여러 벌 병렬로 돌립니다. GPT-2 small은 헤드 12개 × 64차원. 헤드마다 다른 관계를 볼 수 있습니다.</p></div>
+<div class="card"><p class="h">층 쌓기 (FFN + 잔차)</p><p class="d">Attention으로 토큰끼리 정보를 주고받고, FFN으로 토큰별로 가공합니다. 결과는 원래 벡터에 더하고 이 블록을 여러 층 쌓습니다.</p></div>
+<div class="card"><p class="h">위치 정보</p><p class="d">Attention은 순서를 모릅니다. 위치 임베딩을 더하거나(GPT-2 · BERT · ViT) Q와 K를 위치만큼 회전합니다(RoPE).</p></div>
+</div>
+<aside>√d: 차원이 클수록 내적 값의 분산이 약 d배로 커지기 때문입니다. 헤드마다 역할이 깔끔하게 나뉜다는 해석은 일부 헤드에서만 관찰됩니다. GPT 계열은 앞 토큰만 보게 막는 인과 마스크도 씁니다.</aside>
+</section>

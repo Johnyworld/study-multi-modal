@@ -1,0 +1,22 @@
+<section id="cost">
+<p class="eyebrow">03 실무 · 비용</p>
+<h2 class="title">이미지도 토큰입니다</h2>
+<div style="display:flex; gap:48px">
+<div style="width:600px; display:flex; flex-direction:column; gap:24px">
+<div class="card card-key"><p class="lbl">Claude의 계산식</p><p class="mono" style="font-size:34px; font-weight:500; line-height:1.4; color:#18212c; margin-bottom:12px">(가로 ÷ 28) × (세로 ÷ 28)</p><p class="cd">각각 올림. 28×28 픽셀 조각 하나가 토큰 하나로, 앞에서 본 ViT의 패치와 같은 개념입니다.</p></div>
+<div class="card"><p class="lbl">자동 축소</p><p class="cd">긴 변 2,576px 또는 4,784토큰을 넘으면 비율을 유지한 채 줄입니다. (Claude 4.7 이후 모델)</p></div>
+</div>
+<div style="flex:1; display:flex; flex-direction:column">
+<table class="tbl">
+<tr class="tbl-head"><th style="width:44%">이미지 크기</th><th style="width:22%; text-align:right">토큰</th><th style="width:34%; text-align:right">1,000장 비용</th></tr>
+<tr><td>200 × 200</td><td style="text-align:right">64</td><td style="text-align:right">약 $0.26</td></tr>
+<tr><td>1000 × 1000</td><td style="text-align:right">1,296</td><td style="text-align:right">약 $5.18</td></tr>
+<tr><td>1920 × 1080</td><td style="text-align:right">2,691</td><td style="text-align:right">약 $10.76</td></tr>
+<tr><td>3840 × 2160 → 2576 × 1449로 축소</td><td style="text-align:right">4,784</td><td style="text-align:right">약 $19.14</td></tr>
+</table>
+<p class="note">Claude Opus 5.5 입력 단가 100만 토큰당 $4 기준. 출처: Claude Vision 문서 (2026-11)</p>
+</div>
+</div>
+<div class="band"><p class="band-t"><b>실무 감각</b>: 1080p 스크린샷 한 장 ≈ 영어 텍스트 2,000단어. 필요한 만큼만 줄이거나 잘라서 보내세요.</p></div>
+<aside>여기부터 실무입니다. 첫 번째로 알아야 할 것은 이미지도 토큰으로 과금된다는 점입니다. Claude는 이미지를 28×28 픽셀 조각으로 나눠 조각 하나를 토큰 하나로 셉니다. 앞에서 ViT가 16×16 조각을 토큰으로 썼던 것과 같은 개념이죠. 그래서 계산식은 가로를 28로 나눈 값과 세로를 28로 나눈 값을 각각 올림해서 곱한 것입니다. 1000×1000이면 36 곱하기 36, 1,296토큰입니다. 1920×1080 풀HD 스크린샷은 2,691토큰, 영어 텍스트로 치면 약 2,000단어 분량입니다. 너무 큰 이미지는 자동으로 줄어듭니다. Claude 4.7 이후 모델은 긴 변 2,576px, 4,784토큰이 상한이라 4K 이미지를 넣어도 4,784토큰에서 멈춥니다. 대신 줄어든 만큼 작은 글씨는 뭉개집니다. 이게 다음 장의 한계와 연결됩니다. 이미지 몇 장은 별것 아니지만, 매일 수천 장을 처리하는 파이프라인이라면 해상도 결정이 곧 비용 결정입니다. 데모 3번에서 실제 API로 이 숫자를 확인합니다.</aside>
+</section>

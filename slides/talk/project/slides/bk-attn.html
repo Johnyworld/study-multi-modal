@@ -1,0 +1,13 @@
+<section id="bk-attn" class="alt">
+<div class="head"><p class="eyebrow">백업 ① · 1장 더 깊이</p><h2>Attention은 ‘부드러운 검색’입니다</h2></div>
+<table class="tbl">
+<tr class="hd"><th style="width:22%">비교</th><th style="width:39%">RAG 검색</th><th style="width:39%">Attention</th></tr>
+<tr><td>무엇을 찾나</td><td>질문과 비슷한 문서</td><td>나와 관련 있는 주변 단어</td></tr>
+<tr><td>어떻게 고르나</td><td>점수 높은 Top-k만</td><td>모든 단어를 점수 비율대로 섞음</td></tr>
+<tr class="hl"><td>역할 이름</td><td>질문 · 문서 키 · 문서 내용</td><td>Query · Key · Value</td></tr>
+<tr><td>결과</td><td>문서 몇 개</td><td>문맥이 반영된 새 숫자 묶음</td></tr>
+<tr><td>몇 번 하나</td><td>질문마다 한 번</td><td>층마다 반복 (ViT-Large 24층)</td></tr>
+</table>
+<p class="say">점수를 비율로 바꾸는 단계가 softmax입니다. 수식이 궁금하면 따로 이야기해요.</p>
+<aside>점수는 두 숫자 묶음의 내적(코사인 유사도와 비슷)이고, softmax로 합이 1인 비율로 바꿉니다. 여러 관점으로 동시에 보는 것이 multi-head입니다.</aside>
+</section>

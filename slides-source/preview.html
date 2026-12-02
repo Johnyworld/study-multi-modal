@@ -1,0 +1,579 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+* { margin: 0 }
+body { font: 32px/1.2 sans-serif; zoom: 0.5 }
+body > section { width: 1920px !important; height: 1080px !important; overflow: hidden !important; box-sizing: border-box !important; position: relative; isolation: isolate; outline: 4px solid red; margin-bottom: 40px !important }
+section[hidden], aside, noscript { display: none !important }
+h1 { font-size: 96px; font-weight: 600 } h2 { font-size: 64px; font-weight: 600 } h3 { font-size: 44px; font-weight: 600 }
+p, li, h1, h2, h3, td, th { overflow-wrap: break-word; text-wrap: pretty }
+table { width: 100%; border-collapse: separate; border-spacing: 0; border: solid #0003; border-width: 2px 0 0 2px }
+th, td { padding: .35em .6em; text-align: left; border: solid #0003; border-width: 0 2px 2px 0 }
+x-shape, x-icon, x-embed { display: block }
+.guide { position:absolute; left:0; right:0; top:920px; border-top:2px dashed magenta; z-index:99 }
+</style>
+<style>
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --ink: #18212c;
+  --muted: #5a6574;
+  --line: #c5cdd7;
+  --accent: #2451c7;
+  --accent-soft: #e3eafc;
+  --danger: #bf2a3a;
+  --danger-soft: #f9e4e6;
+  --warn: #9a5800;
+  --warn-soft: #fbefd8;
+  --good: #1c7a4b;
+  --good-soft: #e1f3e8;
+  --d-bg: #0e1318;
+  --d-surface: #151c24;
+  --d-ink: #e3e8ee;
+  --d-muted: #97a2b1;
+  --d-line: #36414e;
+  --d-accent: #85a5ff;
+}
+
+body {
+  font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', Arial, sans-serif;
+  color: #18212c;
+}
+
+section {
+  counter-increment: page;
+  box-sizing: border-box;
+  padding: 128px 128px 160px;
+  background: var(--bg);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+
+section::after {
+  content: counter(page);
+  position: absolute;
+  right: 128px;
+  bottom: 64px;
+  width: 120px;
+  text-align: right;
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  font-size: 24px;
+  color: var(--muted);
+}
+
+/* dark slides */
+.dark { background: var(--d-bg); color: var(--d-ink); }
+.dark::after { color: var(--d-muted); }
+
+/* headers */
+.eyebrow {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+.dark .eyebrow { color: var(--d-accent); }
+
+.title {
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+  margin-bottom: 48px;
+}
+
+.lead {
+  font-size: 30px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.mono { font-family: 'IBM Plex Mono', 'Courier New', monospace; }
+
+/* cards */
+.card {
+  box-sizing: border-box;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 32px 36px;
+  display: flex;
+  flex-direction: column;
+}
+.card-key { border-color: var(--accent); }
+
+.lbl {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.ct {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+.cd {
+  font-size: 26px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.code {
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  font-size: 24px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin: 8px 0 14px;
+}
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+.grid4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 24px; }
+
+/* bottom band */
+.band {
+  margin-top: auto;
+  background: var(--accent-soft);
+  border-radius: 12px;
+  padding: 24px 32px;
+}
+.band-t {
+  font-size: 28px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.band-t b { color: var(--accent); }
+
+/* pills */
+.pill {
+  align-self: flex-start;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 6px 16px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.pill-gray { background: var(--bg); color: var(--muted); border: 2px solid var(--line); }
+.pill-good { background: var(--good-soft); color: var(--good); }
+.pill-warn { background: var(--warn-soft); color: var(--warn); }
+
+/* arrows between flow boxes */
+.arrow {
+  width: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.arrow x-shape { width: 32px; height: 22px; background: var(--muted); }
+
+/* tables */
+.tbl {
+  width: 100%;
+  font-size: 26px;
+  color: var(--ink);
+}
+.tbl td, .tbl th { padding: 14px 18px; }
+.tbl-head { background: var(--accent-soft); }
+
+.note {
+  font-size: 24px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-top: 20px;
+}
+
+/* cover */
+.cover::after { content: none; }
+.cover-grid { position: absolute; left: 1184px; top: 248px; width: 584px; height: 584px; }
+.cover-text { margin-top: auto; width: 1000px; }
+.cover-title { font-size: 128px; font-weight: 700; line-height: 1.1; color: var(--d-ink); margin-bottom: 32px; }
+.cover-sub { font-size: 44px; font-weight: 500; line-height: 1.4; color: var(--d-ink); }
+.cover-meta { font-size: 26px; color: var(--d-muted); margin-top: 48px; }
+
+/* statement slides */
+.statement { justify-content: center; }
+.st-big { font-size: 80px; font-weight: 700; line-height: 1.3; color: var(--d-ink); }
+.st-sub { font-size: 32px; line-height: 1.6; color: var(--d-muted); margin-top: 48px; }
+.st-sub b { color: var(--d-accent); }
+
+/* agenda */
+.ag-row {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 16px 0;
+  border-top: 2px solid var(--line);
+}
+.ag-num { width: 72px; font-family: 'IBM Plex Mono', 'Courier New', monospace; font-size: 32px; font-weight: 500; color: var(--accent); }
+.ag-main { flex: 1; }
+.ag-t { font-size: 36px; font-weight: 700; line-height: 1.3; color: var(--ink); }
+.ag-d { font-size: 26px; line-height: 1.5; color: var(--muted); }
+.ag-time { font-family: 'IBM Plex Mono', 'Courier New', monospace; font-size: 28px; color: var(--muted); white-space: nowrap; }
+.ag-hl { background: var(--accent-soft); border-top: none; border-radius: 12px; padding: 16px 24px; margin-top: 12px; }
+.ag-hl .ag-time { color: var(--accent); }
+
+/* attention */
+.ex-card { flex-direction: row; align-items: center; gap: 16px; padding: 24px 36px; }
+.tok { font-size: 32px; font-weight: 500; padding: 8px 20px; border-radius: 10px; line-height: 1.4; }
+.tok-q { background: var(--surface); color: var(--ink); border: 3px solid var(--ink); font-weight: 700; }
+.tok-hi { background: var(--accent); color: var(--surface); }
+.tok-mid { background: var(--accent-soft); color: var(--accent); }
+.tok-lo { background: var(--surface); color: var(--muted); border: 2px solid var(--line); }
+.res { font-size: 32px; font-weight: 700; color: var(--accent); }
+.ex-arrow { width: 40px; height: 24px; background: var(--muted); }
+
+/* step rows (ViT) */
+.steps { flex: 1; display: flex; flex-direction: column; gap: 22px; }
+.step { display: flex; gap: 24px; }
+.step-n { width: 48px; font-family: 'IBM Plex Mono', 'Courier New', monospace; font-size: 30px; font-weight: 500; color: var(--accent); }
+.step-b { flex: 1; }
+.step-t { font-size: 30px; font-weight: 700; line-height: 1.35; color: var(--ink); margin-bottom: 6px; }
+.step-d { font-size: 26px; line-height: 1.55; color: var(--muted); }
+.cap { font-size: 24px; color: var(--muted); margin-top: 16px; }
+.quote { font-size: 32px; font-weight: 700; color: var(--accent); margin-top: 16px; }
+
+/* CLIP matrix */
+.mx { display: grid; grid-template-columns: 180px 116px 116px 116px 116px; gap: 8px; }
+.mx-h { font-size: 24px; font-weight: 600; color: var(--muted); text-align: center; padding: 8px 0; }
+.mx-r { font-size: 24px; font-weight: 600; color: var(--ink); padding: 26px 0; }
+.mx-c { font-family: 'IBM Plex Mono', 'Courier New', monospace; font-size: 26px; text-align: center; padding: 24px 0; border-radius: 8px; background: var(--surface); color: var(--muted); border: 2px solid var(--line); }
+.mx-d { background: var(--accent); color: var(--surface); border: 2px solid var(--accent); font-weight: 500; }
+
+/* VLM pipeline */
+.seq { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.seq-img { font-family: 'IBM Plex Mono', 'Courier New', monospace; font-size: 24px; padding: 8px 16px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); }
+.seq-txt { font-size: 24px; padding: 8px 16px; border-radius: 8px; background: var(--surface); color: var(--ink); border: 2px solid var(--line); }
+.seq-dots { font-size: 26px; color: var(--muted); }
+
+/* key-value lines */
+.kv { font-size: 26px; line-height: 1.55; color: var(--muted); margin-top: 10px; }
+.kv b { color: var(--ink); }
+.pills { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 12px; }
+.pills .pill { margin-bottom: 0; }
+
+/* summary */
+.sum-row { display: flex; gap: 32px; align-items: baseline; margin-bottom: 28px; }
+.sum-n { font-family: 'IBM Plex Mono', 'Courier New', monospace; font-size: 48px; color: var(--d-accent); width: 64px; }
+.sum-t { font-size: 52px; font-weight: 700; line-height: 1.3; color: var(--d-ink); }
+
+/* discussion */
+.q-card { padding: 28px 32px; }
+.q-t { font-size: 30px; font-weight: 700; line-height: 1.35; color: var(--ink); margin-bottom: 10px; }
+.q-d { font-size: 24px; line-height: 1.5; color: var(--muted); }
+
+/* refs */
+.ref { padding: 18px 0; border-top: 2px solid var(--line); }
+.ref-t { font-size: 28px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+.ref-d { font-size: 24px; line-height: 1.5; color: var(--muted); }
+</style></head><body>
+<section id="cover" class="dark cover">
+<svg class="cover-grid" viewBox="0 0 584 584" width="584" height="584" aria-label="이미지를 작은 정사각형 조각으로 나눈 격자. 일부 조각이 파란색으로 강조되어 있다">
+<defs><pattern id="cell" x="0" y="0" width="74" height="74" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="64" height="64" rx="6" fill="#151c24" stroke="#36414e" stroke-width="2"/></pattern></defs>
+<rect x="0" y="0" width="584" height="584" fill="url(#cell)"/>
+<rect x="371" y="1" width="64" height="64" rx="6" fill="#85a5ff" fill-opacity="0.9"/>
+<rect x="445" y="1" width="64" height="64" rx="6" fill="#85a5ff" fill-opacity="0.5"/>
+<rect x="297" y="75" width="64" height="64" rx="6" fill="#85a5ff" fill-opacity="0.6"/>
+<rect x="371" y="75" width="64" height="64" rx="6" fill="#85a5ff" fill-opacity="1"/>
+<rect x="445" y="75" width="64" height="64" rx="6" fill="#85a5ff" fill-opacity="0.7"/>
+<rect x="519" y="75" width="64" height="64" rx="6" fill="#85a5ff" fill-opacity="0.35"/>
+<rect x="223" y="149" width="64" height="64" rx="6" fill="#85a5ff" fill-opacity="0.3"/>
+<rect x="297" y="149" width="64" height="64" rx="6" fill="#85a5ff" fill-opacity="0.8"/>
+<rect x="371" y="149" width="64" height="64" rx="6" fill="#85a5ff" fill-opacity="0.55"/>
+<rect x="149" y="223" width="64" height="64" rx="6" fill="#85a5ff" fill-opacity="0.25"/>
+<rect x="223" y="223" width="64" height="64" rx="6" fill="#85a5ff" fill-opacity="0.6"/>
+<rect x="445" y="223" width="64" height="64" rx="6" fill="#85a5ff" fill-opacity="0.4"/>
+<rect x="297" y="297" width="64" height="64" rx="6" fill="#85a5ff" fill-opacity="0.35"/>
+<rect x="75" y="371" width="64" height="64" rx="6" fill="#85a5ff" fill-opacity="0.2"/>
+<rect x="371" y="371" width="64" height="64" rx="6" fill="#85a5ff" fill-opacity="0.2"/>
+<rect x="149" y="445" width="64" height="64" rx="6" fill="#85a5ff" fill-opacity="0.15"/>
+</svg>
+<div class="cover-text">
+<p class="eyebrow">개발자 AI 스터디</p>
+<h1 class="cover-title">멀티모달 AI</h1>
+<p class="cover-sub">LLM은 이미지를 어떻게 ‘읽는가’<br>원리부터 실무까지</p>
+<p class="cover-meta">발표 30분 · 논의 30분 · [발표자 이름]</p>
+</div>
+<aside>인사하고 시작합니다. 오늘 주제는 멀티모달, 그중에서도 LLM이 이미지를 어떻게 이해하는지입니다. 오른쪽 격자 그림이 오늘의 핵심 힌트입니다. 이미지를 작은 정사각형 조각으로 자르는 것, 이게 모든 이야기의 출발점입니다. 발표 30분, 논의 30분으로 진행합니다. Transformer를 몰라도 따라올 수 있게 처음부터 설명하겠습니다.</aside>
+<div class="guide"></div></section>
+<section id="agenda">
+<p class="eyebrow">목차</p>
+<h2 class="title">오늘의 흐름</h2>
+<div class="ag-row"><p class="ag-num">01</p><div class="ag-main"><h3 class="ag-t">왜 멀티모달인가</h3><p class="ag-d">텍스트 밖의 입력이 필요한 순간들</p></div><p class="ag-time">3분</p></div>
+<div class="ag-row"><p class="ag-num">02</p><div class="ag-main"><h3 class="ag-t">원리: 이미지가 토큰이 되기까지</h3><p class="ag-d">Transformer → ViT → CLIP → VLM</p></div><p class="ag-time">14분</p></div>
+<div class="ag-row"><p class="ag-num">03</p><div class="ag-main"><h3 class="ag-t">실무: 비용, 한계, 멀티모달 RAG</h3><p class="ag-d">API로 쓸 때 알아야 할 것</p></div><p class="ag-time">10분</p></div>
+<div class="ag-row"><p class="ag-num">04</p><div class="ag-main"><h3 class="ag-t">데모</h3><p class="ag-d">CLIP 검색 · 스크린샷 분석 · 토큰 비용 측정</p></div><p class="ag-time">3분</p></div>
+<div class="ag-row ag-hl"><p class="ag-num">05</p><div class="ag-main"><h3 class="ag-t">논의</h3><p class="ag-d">우리 업무에 어떻게 쓸까</p></div><p class="ag-time">30분</p></div>
+<aside>오늘은 크게 네 덩어리입니다. 원리 파트가 가장 깁니다. 여기서 Transformer, ViT, CLIP, VLM 네 단어만 확실히 가져가면 됩니다. 그다음 실무에서 API로 이미지를 쓸 때 알아야 할 비용과 한계를 보고, 짧게 데모를 돌린 뒤 30분 동안 논의합니다. 원리 파트는 지난 RAG 스터디에서 다룬 임베딩과 계속 연결해서 설명하겠습니다.</aside>
+<div class="guide"></div></section>
+<section id="why">
+<p class="eyebrow">01 왜 멀티모달인가</p>
+<h2 class="title">멀티모달: 텍스트 밖의 입력을 다루는 모델</h2>
+<p class="lead">모달리티(modality) = 데이터의 종류. 텍스트 · 이미지 · 음성 · 영상</p>
+<div class="grid4" style="margin-top:40px">
+<div class="card"><p class="pill">이미지 → 텍스트</p><h3 class="ct">스크린샷 디버깅</h3><p class="cd">에러 화면을 붙여 넣고 원인을 묻습니다</p></div>
+<div class="card"><p class="pill">이미지 → JSON</p><h3 class="ct">문서·영수증 추출</h3><p class="cd">이미지 속 값을 구조화된 데이터로 꺼냅니다</p></div>
+<div class="card"><p class="pill">차트 → 해석</p><h3 class="ct">차트·대시보드 읽기</h3><p class="cd">그래프에서 추세와 이상치를 찾아냅니다</p></div>
+<div class="card"><p class="pill">PDF → 검색</p><h3 class="ct">문서 RAG</h3><p class="cd">표와 도표까지 포함해 찾고 답합니다</p></div>
+</div>
+<div class="band"><p class="band-t"><b>오늘의 범위</b>: 가장 많이 쓰는 ‘이미지 + 텍스트’ 조합에 집중합니다.</p></div>
+<aside>멀티모달의 모달리티는 데이터의 종류라는 뜻입니다. 텍스트만 받던 모델이 이미지, 음성, 영상까지 받는 것을 멀티모달이라고 부릅니다. 사실 우리는 이미 쓰고 있습니다. 에러 화면을 캡처해서 Claude나 ChatGPT에 붙여 넣는 것, 그게 멀티모달입니다. 개발자 입장에서 자주 쓰이는 네 가지를 골랐습니다. 스크린샷 디버깅, 문서나 영수증에서 값 추출, 차트 해석, 그리고 PDF를 포함한 RAG입니다. 마지막 것은 지난 RAG 스터디와 바로 이어집니다. 음성과 영상도 원리는 비슷하지만 오늘은 이미지와 텍스트에 집중합니다. 질문을 던져 보세요: 이 중에 이미 써 본 분?</aside>
+<div class="guide"></div></section>
+<section id="question" class="dark statement">
+<p class="eyebrow">핵심 질문</p>
+<h2 class="st-big">모델은 숫자만 계산합니다.<br>그러면 사진은 어떻게<br>숫자가 될까요?</h2>
+<p class="st-sub">힌트는 지난 RAG 스터디의 <b>임베딩</b>입니다.<br>오늘 이야기는 결국 ‘이미지를 임베딩하는 법’입니다.</p>
+<aside>여기서 잠깐 멈추고 질문을 던집니다. 모델은 결국 행렬 곱셈만 합니다. 글자도 숫자로 바꿔서 넣는데, 사진은 어떻게 숫자로 바꿀까요? 픽셀 값을 그대로 넣으면 될까요? 1000×1000 사진이면 RGB 값이 300만 개입니다. 이걸 어떻게 모델이 다룰 만한 형태로 바꾸는지가 오늘의 핵심입니다. RAG 스터디에서 문장을 임베딩 벡터로 바꿔서 검색했던 것 기억하시죠. 이미지도 같은 일을 합니다. 다만 그 전에, 텍스트가 모델 안에서 어떻게 처리되는지부터 1분만 복습하겠습니다.</aside>
+<div class="guide"></div></section>
+<section id="transformer">
+<p class="eyebrow">02 원리 · 텍스트 복습</p>
+<h2 class="title">먼저, 텍스트는 이렇게 처리됩니다</h2>
+<div style="display:flex; align-items:stretch">
+<div class="card" style="flex:1"><p class="lbl">1 · 토큰화</p><h3 class="ct">문장을 조각으로</h3><p class="code">[배][가][아파][서]</p><p class="cd">자주 쓰는 글자 묶음 단위로 자릅니다</p></div>
+<div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
+<div class="card" style="flex:1"><p class="lbl">2 · 임베딩</p><h3 class="ct">조각마다 벡터 하나</h3><p class="code">배 → [0.12, -0.80, …]</p><p class="cd">RAG에서 본 그 임베딩입니다. 보통 수천 차원</p></div>
+<div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
+<div class="card card-key" style="flex:1"><p class="lbl">3 · Transformer 블록 × N</p><h3 class="ct">서로 참고해 다듬기</h3><p class="code">Attention</p><p class="cd">주변 토큰을 보고 뜻을 정합니다. 다음 장에서 자세히</p></div>
+<div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
+<div class="card" style="flex:1"><p class="lbl">4 · 출력</p><h3 class="ct">다음 토큰 예측</h3><p class="code">병원 62% · 약국 21%</p><p class="cd">한 토큰씩 이어 붙여 문장을 만듭니다</p></div>
+</div>
+<div class="band"><p class="band-t"><b>핵심</b>: 모든 입력은 결국 ‘벡터의 나열’이 됩니다. Transformer는 그 벡터가 글자에서 왔는지 사진에서 왔는지 신경 쓰지 않습니다.</p></div>
+<aside>Transformer를 모른다고 가정하고 아주 짧게 정리합니다. 1단계, 토큰화. 문장을 토큰이라는 조각으로 자릅니다. 단어일 수도, 글자 묶음일 수도 있습니다. 2단계, 임베딩. 토큰마다 미리 학습된 벡터 하나를 꺼내 옵니다. RAG에서 문장 하나를 벡터 하나로 만들었다면, 여기서는 토큰 하나가 벡터 하나입니다. 3단계, Transformer 블록을 여러 번 통과합니다. 각 블록에서 토큰들이 서로를 참고해서 자기 벡터를 고칩니다. 이게 Attention이고 다음 장에서 봅니다. 4단계, 마지막 벡터로 다음에 올 토큰의 확률을 계산합니다. 하나 고르고, 붙이고, 다시 반복하는 게 LLM의 글쓰기입니다. 오늘 가장 중요한 한 줄은 아래 띠입니다. Transformer 입장에서는 벡터의 나열만 있으면 됩니다. 그러니 이미지를 벡터의 나열로 바꿀 수만 있으면 같은 기계로 처리할 수 있습니다.</aside>
+<div class="guide"></div></section>
+<section id="attention">
+<p class="eyebrow">02 원리 · Attention</p>
+<h2 class="title">Attention: 주변 단어를 보고 뜻을 정합니다</h2>
+<p class="cap" style="margin-top:0; margin-bottom:16px">색이 진할수록 ‘배’가 많이 참고한 단어입니다</p>
+<div class="card ex-card"><p class="tok tok-q">배가</p><p class="tok tok-hi">아파서</p><p class="tok tok-mid">병원에</p><p class="tok tok-lo">갔다</p><x-shape kind="arrow-right" class="ex-arrow"></x-shape><p class="res">‘배’ = 신체 부위</p></div>
+<div class="card ex-card" style="margin-top:20px"><p class="tok tok-q">배를</p><p class="tok tok-hi">타고</p><p class="tok tok-mid">섬에</p><p class="tok tok-lo">갔다</p><x-shape kind="arrow-right" class="ex-arrow"></x-shape><p class="res">‘배’ = 탈것</p></div>
+<div class="grid2" style="margin-top:32px">
+<div class="card"><h3 class="ct">어떻게 계산하나요</h3><p class="cd">각 토큰이 다른 모든 토큰에게 ‘나랑 얼마나 관련 있어?’를 묻고(Query·Key), 관련도만큼 정보를 섞어(Value) 자기 벡터를 고칩니다.</p></div>
+<div class="card card-key"><h3 class="ct">이미지에도 똑같이</h3><p class="cd">이미지 조각(패치)도 토큰이 되면, ‘이 조각 옆의 조각은 귀일까 꼬리일까’를 같은 방식으로 따집니다.</p></div>
+</div>
+<aside>Attention을 한 문장으로 말하면, 주변을 보고 내 뜻을 정하는 것입니다. ‘배’라는 같은 단어가 첫 문장에서는 아파서, 병원과 함께 나와서 신체 부위가 되고, 둘째 문장에서는 타고, 섬과 함께 나와서 탈것이 됩니다. 사람이 문맥으로 뜻을 정하는 것과 같습니다. 계산은 이렇습니다. 토큰마다 Query, Key, Value라는 세 벡터를 만듭니다. 내 Query와 다른 토큰의 Key를 내적하면 관련도 점수가 나오고, 이 점수를 확률처럼 정규화한 뒤 Value들을 그 비율로 섞어서 내 벡터를 업데이트합니다. 검색으로 비유하면 Query는 검색어, Key는 문서 제목, Value는 문서 내용입니다. RAG의 유사도 검색과 아주 닮았습니다. 중요한 점: 이 계산은 토큰이 글자인지 아닌지 상관없습니다. 이미지 조각을 토큰으로 넣으면, 조각끼리 서로를 보고 ‘나는 고양이 귀의 일부구나’를 알아냅니다. 그게 다음 장의 ViT입니다.</aside>
+<div class="guide"></div></section>
+<section id="vit">
+<p class="eyebrow">02 원리 · 이미지 → 토큰</p>
+<h2 class="title">ViT: 이미지를 조각내 토큰으로</h2>
+<div style="display:flex; gap:64px">
+<div style="width:448px; display:flex; flex-direction:column">
+<svg viewBox="0 0 448 448" width="448" height="448" aria-label="산과 해가 그려진 풍경 이미지 위에 14 곱하기 14 격자가 겹쳐 있고, 조각 하나가 파란 테두리로 강조되어 있다">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d8f5"/><stop offset="1" stop-color="#f3f5f8"/></linearGradient></defs>
+<rect x="0" y="0" width="448" height="448" rx="12" fill="url(#sky)"/>
+<circle cx="336" cy="112" r="48" fill="#f0b45a"/>
+<polygon points="0,448 0,300 110,180 220,300 300,220 448,340 448,448" fill="#5a6574"/>
+<polygon points="0,448 0,380 150,300 300,380 448,330 448,448" fill="#1c7a4b"/>
+<path d="M32 0V448M64 0V448M96 0V448M128 0V448M160 0V448M192 0V448M224 0V448M256 0V448M288 0V448M320 0V448M352 0V448M384 0V448M416 0V448M0 32H448M0 64H448M0 96H448M0 128H448M0 160H448M0 192H448M0 224H448M0 256H448M0 288H448M0 320H448M0 352H448M0 384H448M0 416H448" stroke="#ffffff" stroke-opacity="0.75" stroke-width="2" fill="none"/>
+<rect x="320" y="96" width="32" height="32" fill="none" stroke="#2451c7" stroke-width="5"/>
+</svg>
+<p class="cap">224×224 이미지 → 16×16 픽셀 조각 196개</p>
+<p class="quote">이미지 = 단어 196개짜리 문장</p>
+</div>
+<div class="steps">
+<div class="step"><p class="step-n">1</p><div class="step-b"><h3 class="step-t">자르기</h3><p class="step-d">224×224 이미지를 16×16 픽셀 조각으로 자릅니다. 14 × 14 = 196조각</p></div></div>
+<div class="step"><p class="step-n">2</p><div class="step-b"><h3 class="step-t">펼쳐서 벡터로</h3><p class="step-d">조각 하나 = 16 × 16 × 3(RGB) = 768개 숫자. 선형 변환으로 벡터 1개를 만듭니다</p></div></div>
+<div class="step"><p class="step-n">3</p><div class="step-b"><h3 class="step-t">위치 더하기</h3><p class="step-d">몇 번째 조각인지 위치 정보를 더합니다. 없으면 퍼즐 조각이 섞인 것과 같습니다</p></div></div>
+<div class="step"><p class="step-n">4</p><div class="step-b"><h3 class="step-t">Transformer에 넣기</h3><p class="step-d">이후는 텍스트와 같습니다. 조각끼리 Attention으로 서로를 참고합니다</p></div></div>
+</div>
+</div>
+<aside>2020년 구글이 낸 논문, 제목이 “An Image is Worth 16x16 Words”입니다. 이미지 한 장은 16×16 조각 단어들과 같다는 뜻입니다. 방법은 정말 단순합니다. 224×224 이미지를 16×16 픽셀 정사각형으로 자르면 가로 14개, 세로 14개, 총 196조각이 나옵니다. 조각 하나에는 16×16 픽셀, 픽셀마다 RGB 3개 값이 있으니 768개 숫자가 있습니다. 이걸 한 줄로 펼쳐서 학습된 행렬을 곱하면 벡터 하나가 됩니다. 텍스트의 임베딩 단계와 똑같은 역할입니다. 그리고 이 조각이 몇 번째 위치인지 위치 정보를 더해 줍니다. Transformer는 기본적으로 순서를 모르기 때문입니다. 이렇게 만든 196개의 벡터를 Transformer에 넣으면, 앞에서 본 Attention으로 조각끼리 서로를 참고합니다. 그래서 이미지는 단어 196개짜리 문장이 됩니다. 이 숫자, 조각 크기와 조각 개수가 나중에 실무 파트에서 비용과 한계로 다시 등장합니다. 기억해 두세요.</aside>
+<div class="guide"></div></section>
+<section id="clip">
+<p class="eyebrow">02 원리 · 텍스트와 이미지 연결</p>
+<h2 class="title">CLIP: 이미지와 문장을 같은 공간에</h2>
+<div style="display:flex; gap:72px">
+<div style="width:676px; display:flex; flex-direction:column">
+<p class="cap" style="margin-top:0; margin-bottom:16px">행: 이미지 벡터 · 열: 문장 벡터 · 칸: 유사도</p>
+<div class="mx">
+<p class="mx-h"></p><p class="mx-h">강아지</p><p class="mx-h">고양이</p><p class="mx-h">자동차</p><p class="mx-h">피자</p>
+<p class="mx-r">강아지 사진</p><p class="mx-c mx-d">0.31</p><p class="mx-c">0.12</p><p class="mx-c">0.03</p><p class="mx-c">0.02</p>
+<p class="mx-r">고양이 사진</p><p class="mx-c">0.11</p><p class="mx-c mx-d">0.29</p><p class="mx-c">0.02</p><p class="mx-c">0.04</p>
+<p class="mx-r">자동차 사진</p><p class="mx-c">0.02</p><p class="mx-c">0.03</p><p class="mx-c mx-d">0.33</p><p class="mx-c">0.01</p>
+<p class="mx-r">피자 사진</p><p class="mx-c">0.03</p><p class="mx-c">0.02</p><p class="mx-c">0.01</p><p class="mx-c mx-d">0.30</p>
+</div>
+<p class="cap">파란 대각선 = 짝이 맞는 쌍. 숫자는 이해를 돕는 예시입니다</p>
+</div>
+<div class="steps">
+<div class="step"><p class="step-n">1</p><div class="step-b"><h3 class="step-t">데이터</h3><p class="step-d">인터넷에서 모은 (이미지, 캡션) 쌍 4억 개</p></div></div>
+<div class="step"><p class="step-n">2</p><div class="step-b"><h3 class="step-t">인코더 두 개</h3><p class="step-d">이미지 인코더(ViT)와 텍스트 인코더가 각각 같은 길이의 벡터를 만듭니다</p></div></div>
+<div class="step"><p class="step-n">3</p><div class="step-b"><h3 class="step-t">대조 학습</h3><p class="step-d">짝이 맞는 쌍은 가깝게, 나머지는 멀게 당깁니다. 같은 배치의 다른 캡션이 모두 오답 역할을 합니다</p></div></div>
+<div class="step"><p class="step-n">4</p><div class="step-b"><h3 class="step-t">결과</h3><p class="step-d">형식이 달라도 의미가 같으면 가까운 벡터가 됩니다</p></div></div>
+</div>
+</div>
+<aside>ViT로 이미지를 벡터로 만들 수 있게 됐습니다. 그런데 이 이미지 벡터와 문장 벡터는 서로 다른 언어를 씁니다. 둘을 같은 공간에 놓은 것이 2021년 OpenAI의 CLIP입니다. 인터넷에서 사진과 그 사진의 설명 문장 4억 쌍을 모았습니다. 이미지 인코더와 텍스트 인코더를 따로 두고, 학습할 때는 이 행렬처럼 생각합니다. 배치에 사진 N장과 캡션 N개를 넣고 모든 조합의 유사도를 계산합니다. 대각선, 즉 원래 짝인 쌍은 유사도가 높아지도록, 나머지는 낮아지도록 학습합니다. 이걸 대조 학습, contrastive learning이라고 합니다. 별도로 라벨을 달 필요가 없다는 게 핵심입니다. 인터넷의 캡션 자체가 라벨입니다. 결과적으로 ‘강아지 사진’ 벡터와 ‘a photo of a dog’ 문장 벡터가 같은 공간에서 가까이 놓입니다. RAG에서 질문 벡터와 문서 벡터가 가까우면 관련 문서라고 판단했던 것과 똑같은 구조입니다. 행렬의 숫자는 설명용 예시이고 실제 값은 아닙니다.</aside>
+<div class="guide"></div></section>
+<section id="clip-uses">
+<p class="eyebrow">02 원리 · 같은 공간의 힘</p>
+<h2 class="title">같은 공간에 있으면 생기는 일</h2>
+<div class="grid3">
+<div class="card"><p class="pill">활용 1</p><h3 class="ct">제로샷 분류</h3><p class="cd">분류용 학습 없이 분류합니다. 이미지 벡터와 가장 가까운 문장을 고르면 됩니다.</p><p class="code">a photo of a {cat|dog|car}</p></div>
+<div class="card card-key"><p class="pill">활용 2</p><h3 class="ct">텍스트로 이미지 검색</h3><p class="cd">문장 벡터로 이미지 벡터 DB를 검색합니다. RAG의 검색 단계와 같은 구조입니다.</p><p class="code">“노을 지는 해변” → Top 5</p></div>
+<div class="card"><p class="pill">활용 3</p><h3 class="ct">이미지 생성의 조종간</h3><p class="cd">Stable Diffusion은 CLIP 텍스트 인코더로 프롬프트를 이해하고 그림을 그립니다.</p><p class="code">프롬프트 → 텍스트 벡터 → 그림</p></div>
+</div>
+<div class="band"><p class="band-t"><b>RAG와 연결</b>: 임베딩 모델만 CLIP 계열로 바꾸면 벡터 DB와 유사도 검색은 그대로 쓸 수 있습니다.</p></div>
+<aside>이미지와 문장이 같은 공간에 있으면 세 가지가 공짜로 생깁니다. 첫째, 제로샷 분류. 고양이, 개, 자동차 분류기를 만들려면 원래 라벨 단 데이터로 학습해야 했습니다. CLIP은 ‘a photo of a cat’, ‘a photo of a dog’ 문장을 벡터로 만들고, 이미지 벡터와 가장 가까운 문장을 고르면 끝입니다. 클래스를 바꾸고 싶으면 문장만 바꾸면 됩니다. 둘째, 텍스트로 이미지 검색. 이게 RAG 스터디와 직결됩니다. 이미지들을 CLIP으로 임베딩해서 벡터 DB에 넣고, 검색어를 CLIP 텍스트 인코더로 임베딩해서 최근접 검색하면 됩니다. 파이프라인은 지난번 RAG와 똑같고 임베딩 모델만 바뀝니다. 데모 1번에서 직접 보여 드립니다. 셋째, 이미지 생성에서도 쓰입니다. Stable Diffusion 초기 버전은 CLIP의 텍스트 인코더로 프롬프트를 벡터로 만들고, 그 벡터를 보면서 그림을 그립니다. 이해하는 모델과 만드는 모델이 CLIP으로 연결되는 지점입니다.</aside>
+<div class="guide"></div></section>
+<section id="vlm">
+<p class="eyebrow">02 원리 · 비전-언어 모델</p>
+<h2 class="title">LLM에 눈 달기: VLM의 기본 구조</h2>
+<div style="display:flex; align-items:stretch">
+<div style="width:220px; display:flex; flex-direction:column; justify-content:center">
+<svg viewBox="0 0 220 220" width="220" height="220" aria-label="산과 해가 있는 입력 이미지 예시">
+<rect x="0" y="0" width="220" height="220" rx="12" fill="#c9d8f5"/>
+<circle cx="165" cy="55" r="24" fill="#f0b45a"/>
+<polygon points="0,220 0,150 55,90 110,150 150,110 220,170 220,220" fill="#5a6574"/>
+<polygon points="0,220 0,190 75,150 150,190 220,165 220,220" fill="#1c7a4b"/>
+</svg>
+<p class="cap" style="text-align:center">입력 이미지</p>
+</div>
+<div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
+<div class="card" style="flex:1"><p class="lbl">비전 인코더</p><h3 class="ct">CLIP의 ViT</h3><p class="cd">이미지 → 패치 벡터 576개</p></div>
+<div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
+<div class="card card-key" style="flex:1"><p class="lbl">프로젝터 · 핵심</p><h3 class="ct">작은 신경망(MLP)</h3><p class="cd">이미지 벡터를 LLM이 읽는 ‘단어’ 공간으로 번역</p></div>
+<div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
+<div class="card" style="flex:1"><p class="lbl">언어 모델</p><h3 class="ct">LLM</h3><p class="cd">이미지 토큰과 질문을 함께 읽고 답을 씁니다</p></div>
+</div>
+<p class="lbl" style="margin-top:40px; color:#5a6574">LLM이 실제로 받는 입력</p>
+<div class="seq"><p class="seq-img">이미지 1</p><p class="seq-img">이미지 2</p><p class="seq-dots">…</p><p class="seq-img">이미지 576</p><p class="seq-txt">이</p><p class="seq-txt">사진에서</p><p class="seq-txt">이상한</p><p class="seq-txt">점은?</p></div>
+<div class="band"><p class="band-t"><b>대표 예: LLaVA (2023)</b>. 이미 잘 학습된 비전 인코더와 LLM을 가져오고, 둘을 잇는 프로젝터를 새로 학습합니다.</p></div>
+<aside>이제 퍼즐을 맞춥니다. ChatGPT나 Claude처럼 사진을 보고 대화하는 모델을 VLM, Vision-Language Model이라고 부릅니다. 가장 널리 알려진 공개 구조가 2023년 LLaVA입니다. 세 부품으로 되어 있습니다. 첫째, 비전 인코더. CLIP에서 학습된 ViT를 그대로 가져옵니다. LLaVA-1.5 기준 336×336 이미지를 14픽셀 조각으로 자르면 24×24, 576개의 패치 벡터가 나옵니다. 둘째, 프로젝터. 작은 신경망 하나입니다. CLIP 공간의 벡터를 LLM이 이해하는 입력 공간으로 번역합니다. 통역사라고 생각하면 됩니다. 셋째, LLM. 번역된 이미지 벡터 576개를 텍스트 토큰 앞에 그냥 이어 붙입니다. LLM 입장에서는 앞에 단어 576개가 더 붙은 긴 문장일 뿐입니다. 아래 줄이 실제로 LLM이 받는 입력입니다. 놀랍게도 이렇게 단순하게 붙여도 잘 동작합니다. 이유는 앞에서 본 것처럼 Transformer는 벡터의 출처를 신경 쓰지 않기 때문입니다.</aside>
+<div class="guide"></div></section>
+<section id="training">
+<p class="eyebrow">02 원리 · 학습</p>
+<h2 class="title">학습은 두 단계로 나눕니다</h2>
+<div class="grid2">
+<div class="card"><p class="lbl">1단계 · 정렬 (Alignment)</p><h3 class="ct">이미지 벡터를 ‘단어’로 통역하기</h3>
+<div class="pills"><p class="pill pill-gray">비전 인코더 · 고정</p><p class="pill pill-good">프로젝터 · 학습</p><p class="pill pill-gray">LLM · 고정</p></div>
+<p class="kv"><b>데이터</b>  이미지-캡션 쌍</p>
+<p class="kv"><b>목표</b>  이미지를 보고 캡션을 맞히도록 프로젝터만 조정</p></div>
+<div class="card card-key"><p class="lbl">2단계 · 시각 지시 튜닝 (Visual Instruction Tuning)</p><h3 class="ct">이미지를 보고 지시 따르기</h3>
+<div class="pills"><p class="pill pill-gray">비전 인코더 · 고정</p><p class="pill pill-good">프로젝터 · 학습</p><p class="pill pill-good">LLM · 학습</p></div>
+<p class="kv"><b>데이터</b>  “이 사진에서 이상한 점은?” 같은 이미지 대화</p>
+<p class="kv"><b>목표</b>  질문에 맞게 답하도록 프로젝터와 LLM을 함께 조정</p></div>
+</div>
+<div class="band"><p class="band-t"><b>왜 나눌까요?</b> 처음부터 전부 학습하면 비쌉니다. 잘 학습된 부품을 재사용하고, 연결부부터 맞춘 뒤 전체를 다듬습니다.</p></div>
+<aside>LLaVA의 학습은 두 단계입니다. 1단계는 정렬입니다. 비전 인코더와 LLM은 얼려 두고 프로젝터만 학습합니다. 이미지-캡션 쌍을 넣고, LLM이 캡션을 맞히도록 프로젝터를 조정합니다. 통역사에게 단어장부터 외우게 하는 단계입니다. 2단계는 시각 지시 튜닝입니다. ‘이 사진에서 이상한 점은?’, ‘이 차트의 추세를 설명해 줘’ 같은 이미지 대화 데이터로 프로젝터와 LLM을 함께 학습합니다. 이제 단순히 묘사하는 게 아니라 지시를 따르는 법을 배웁니다. 텍스트 LLM이 사전학습 후 지시 튜닝을 거쳐 챗봇이 되는 것과 같은 흐름입니다. LLaVA 논문은 이 대화 데이터를 GPT-4로 생성했다는 점도 유명합니다. 왜 이렇게 나누냐면, 비용 때문입니다. 수십억 파라미터를 처음부터 다 학습하는 대신, 이미 똑똑한 부품을 재사용하고 작은 연결부부터 맞추면 훨씬 적은 자원으로 쓸 만한 모델이 나옵니다.</aside>
+<div class="guide"></div></section>
+<section id="variants">
+<p class="eyebrow">02 원리 · 구조의 갈래</p>
+<h2 class="title">이미지를 넣는 세 가지 방식</h2>
+<table class="tbl">
+<tr class="tbl-head"><th style="width:24%">방식</th><th style="width:34%">어떻게</th><th style="width:22%">대표 모델</th><th style="width:20%">특징</th></tr>
+<tr><td>앞에 붙이기 (Projector)</td><td>이미지 토큰을 텍스트 토큰 앞에 이어 붙입니다</td><td>LLaVA, InternVL</td><td>단순함. 오픈소스의 주류</td></tr>
+<tr><td>중간에 끼우기 (Cross-attention)</td><td>LLM 층 사이에 이미지를 참조하는 층을 추가합니다</td><td>Flamingo, Llama 3.2 Vision</td><td>원래 LLM의 텍스트 능력을 지키기 쉬움</td></tr>
+<tr><td>처음부터 함께 (Native)</td><td>텍스트·이미지·음성을 처음부터 한 모델로 학습합니다</td><td>Chameleon, GPT-4o·Gemini (공개 설명 기준)</td><td>입출력 모두 멀티모달. 학습 비용이 큼</td></tr>
+</table>
+<p class="note">Claude·GPT·Gemini 같은 상용 모델의 내부 구조는 대부분 공개되지 않았습니다. 그래도 원리를 알면 동작 특성을 짐작할 수 있습니다.</p>
+<aside>앞에서 본 LLaVA 방식만 있는 건 아닙니다. 크게 세 갈래입니다. 첫째, 앞에 붙이기. 방금 본 방식입니다. 이미지 토큰을 텍스트 앞에 이어 붙입니다. 구현이 단순해서 오픈소스 VLM 대부분이 이 방식입니다. 대신 이미지 토큰이 많으면 컨텍스트를 많이 먹습니다. 둘째, 중간에 끼우기. 2022년 DeepMind의 Flamingo가 대표적이고, Meta의 Llama 3.2 Vision도 이 방식입니다. LLM 층 사이에 ‘이미지를 보는’ cross-attention 층을 추가합니다. 원래 LLM은 그대로 두고 새 층만 학습할 수 있어서, 텍스트 능력을 망가뜨리지 않기 쉽습니다. 셋째, 처음부터 함께. 텍스트와 이미지, 음성을 처음부터 섞어서 한 모델로 학습합니다. Meta의 Chameleon이 논문으로 공개된 예이고, OpenAI는 GPT-4o를, 구글은 Gemini를 처음부터 멀티모달로 학습했다고 설명합니다. 입력뿐 아니라 이미지나 음성 출력도 자연스럽게 다룰 수 있지만 학습 비용이 큽니다. 상용 모델의 정확한 구조는 대부분 비공개라는 점은 꼭 짚어 주세요. Claude의 내부 구조도 공개되어 있지 않습니다.</aside>
+<div class="guide"></div></section>
+<section id="cost">
+<p class="eyebrow">03 실무 · 비용</p>
+<h2 class="title">이미지도 토큰입니다</h2>
+<div style="display:flex; gap:48px">
+<div style="width:600px; display:flex; flex-direction:column; gap:24px">
+<div class="card card-key"><p class="lbl">Claude의 계산식</p><p class="mono" style="font-size:34px; font-weight:500; line-height:1.4; color:#18212c; margin-bottom:12px">(가로 ÷ 28) × (세로 ÷ 28)</p><p class="cd">각각 올림. 28×28 픽셀 조각 하나가 토큰 하나로, 앞에서 본 ViT의 패치와 같은 개념입니다.</p></div>
+<div class="card"><p class="lbl">자동 축소</p><p class="cd">긴 변 2,576px 또는 4,784토큰을 넘으면 비율을 유지한 채 줄입니다. (Claude 4.7 이후 모델)</p></div>
+</div>
+<div style="flex:1; display:flex; flex-direction:column">
+<table class="tbl">
+<tr class="tbl-head"><th style="width:44%">이미지 크기</th><th style="width:22%; text-align:right">토큰</th><th style="width:34%; text-align:right">1,000장 비용</th></tr>
+<tr><td>200 × 200</td><td style="text-align:right">64</td><td style="text-align:right">약 $0.26</td></tr>
+<tr><td>1000 × 1000</td><td style="text-align:right">1,296</td><td style="text-align:right">약 $5.18</td></tr>
+<tr><td>1920 × 1080</td><td style="text-align:right">2,691</td><td style="text-align:right">약 $10.76</td></tr>
+<tr><td>3840 × 2160 → 2576 × 1449로 축소</td><td style="text-align:right">4,784</td><td style="text-align:right">약 $19.14</td></tr>
+</table>
+<p class="note">Claude Opus 5.5 입력 단가 100만 토큰당 $4 기준. 출처: Claude Vision 문서 (2026-11)</p>
+</div>
+</div>
+<div class="band"><p class="band-t"><b>실무 감각</b>: 1080p 스크린샷 한 장 ≈ 영어 텍스트 2,000단어. 필요한 만큼만 줄이거나 잘라서 보내세요.</p></div>
+<aside>여기부터 실무입니다. 첫 번째로 알아야 할 것은 이미지도 토큰으로 과금된다는 점입니다. Claude는 이미지를 28×28 픽셀 조각으로 나눠 조각 하나를 토큰 하나로 셉니다. 앞에서 ViT가 16×16 조각을 토큰으로 썼던 것과 같은 개념이죠. 그래서 계산식은 가로를 28로 나눈 값과 세로를 28로 나눈 값을 각각 올림해서 곱한 것입니다. 1000×1000이면 36 곱하기 36, 1,296토큰입니다. 1920×1080 풀HD 스크린샷은 2,691토큰, 영어 텍스트로 치면 약 2,000단어 분량입니다. 너무 큰 이미지는 자동으로 줄어듭니다. Claude 4.7 이후 모델은 긴 변 2,576px, 4,784토큰이 상한이라 4K 이미지를 넣어도 4,784토큰에서 멈춥니다. 대신 줄어든 만큼 작은 글씨는 뭉개집니다. 이게 다음 장의 한계와 연결됩니다. 이미지 몇 장은 별것 아니지만, 매일 수천 장을 처리하는 파이프라인이라면 해상도 결정이 곧 비용 결정입니다. 데모 3번에서 실제 API로 이 숫자를 확인합니다.</aside>
+<div class="guide"></div></section>
+<section id="limits">
+<p class="eyebrow">03 실무 · 한계</p>
+<h2 class="title">VLM이 약한 곳, 그리고 그 이유</h2>
+<table class="tbl">
+<tr class="tbl-head"><th style="width:18%">약점</th><th style="width:50%">원리로 본 이유</th><th style="width:32%">대응</th></tr>
+<tr><td>개수 세기</td><td>작은 물체가 많으면 패치 경계에 걸리거나 한 패치에 여러 개가 뭉칩니다</td><td>영역을 나눠서 세게 하기</td></tr>
+<tr><td>작은 글씨</td><td>큰 이미지는 자동 축소되고, 글자가 패치보다 작아지면 뭉개집니다</td><td>해당 영역만 잘라서 보내기</td></tr>
+<tr><td>좌표·위치</td><td>위치가 패치 단위로 뭉뚱그려져 좌표는 근사값입니다</td><td>좌표는 코드로 검증하기</td></tr>
+<tr><td>그럴듯한 오답</td><td>LLM은 이미지가 애매해도 문장을 끝까지 완성합니다</td><td>“모르면 모른다고” 지시, 사람 검토</td></tr>
+<tr><td>흐리거나 돌아간 이미지</td><td>학습 데이터 대부분이 선명하고 바로 선 사진입니다</td><td>회전·보정 전처리</td></tr>
+</table>
+<p class="note">Claude Vision 문서도 개수 세기, 공간 추론, 200px 미만의 작은 이미지를 대표적인 한계로 꼽습니다.</p>
+<aside>VLM이 자주 틀리는 곳을 원리와 연결해 보겠습니다. 첫째, 개수 세기. 사진 속 사람이 37명인지 정확히 세는 건 약합니다. 작은 물체가 패치 경계에 걸쳐 둘로 쪼개지거나, 한 패치 안에 여러 개가 뭉쳐서 하나의 벡터가 되기 때문입니다. 둘째, 작은 글씨. 큰 이미지는 자동 축소된다고 했습니다. 축소 후 글자 크기가 패치 하나보다 작아지면 그 패치 벡터에 글자 정보가 제대로 담기지 않습니다. 해결책은 간단합니다. 필요한 영역만 잘라서 원본 해상도로 보내는 것입니다. 셋째, 좌표. 위치 정보가 패치 단위로 표현되니 픽셀 단위로 정확한 좌표는 근사값입니다. 넷째, 환각. 이미지가 애매해도 LLM은 그럴듯한 문장을 끝까지 만들어 냅니다. 모르면 모른다고 답하라고 지시하고, 중요한 결과는 사람이 검토하는 단계를 둡니다. 다섯째, 흐리거나 돌아간 이미지는 학습 데이터와 분포가 달라 약합니다. 전처리로 회전을 바로잡아 주면 좋아집니다. 오른쪽 열의 대응을 보면 대부분 ‘모델에게 더 좋은 입력을 주는 것’입니다.</aside>
+<div class="guide"></div></section>
+<section id="tips">
+<p class="eyebrow">03 실무 · 프롬프트</p>
+<h2 class="title">이미지 프롬프트 체크리스트</h2>
+<div class="grid3">
+<div class="card"><p class="lbl mono">01</p><h3 class="ct">이미지 먼저, 질문은 뒤에</h3><p class="cd">긴 문서처럼 이미지도 앞에 둘 때 결과가 가장 좋습니다</p></div>
+<div class="card"><p class="lbl mono">02</p><h3 class="ct">필요한 만큼만 해상도</h3><p class="cd">미리 줄이거나 잘라 보내면 비용과 지연이 함께 줄어듭니다</p></div>
+<div class="card"><p class="lbl mono">03</p><h3 class="ct">여러 장이면 이름 붙이기</h3><p class="cd">“Image 1:”, “Image 2:”처럼 라벨을 달아 구분합니다</p></div>
+<div class="card"><p class="lbl mono">04</p><h3 class="ct">구조화 출력으로 받기</h3><p class="cd">JSON 스키마로 받아 코드에서 바로 검증합니다</p></div>
+<div class="card"><p class="lbl mono">05</p><h3 class="ct">크롭 도구 주기</h3><p class="cd">모델이 영역을 확대해 다시 보게 하면 정확도가 오릅니다</p></div>
+<div class="card"><p class="lbl mono">06</p><h3 class="ct">과한 압축은 피하기</h3><p class="cd">JPEG를 여러 번 압축하면 글자가 깨집니다</p></div>
+</div>
+<p class="note">출처: Claude Vision 문서와 모델 가이드의 권장 사항을 정리했습니다.</p>
+<aside>API로 이미지를 다룰 때 바로 적용할 수 있는 여섯 가지입니다. 1, 이미지를 먼저 넣고 질문을 뒤에 씁니다. 공식 문서가 권장하는 구조입니다. 2, 해상도는 작업에 필요한 만큼만. 차트의 대략적인 추세를 보는 데 4K가 필요하지 않습니다. 3, 이미지를 여러 장 넣을 때는 ‘Image 1:’, ‘Image 2:’처럼 텍스트 라벨을 앞에 달면 모델이 헷갈리지 않습니다. 4, 결과를 자유 문장으로 받지 말고 JSON 스키마로 받으세요. 데모 2번이 이 방식입니다. 코드에서 필드 단위로 검증할 수 있어서 파이프라인에 넣기 좋습니다. 5, 복잡한 이미지라면 모델에게 영역을 잘라서 확대해 보는 도구를 주면 효과가 큽니다. 최신 모델은 스스로 확대해 보면서 검증하는 데 능숙합니다. 6, 용량을 줄이려고 JPEG 압축을 여러 번 걸면 글자가 깨져서 오히려 정확도가 떨어집니다. 실제로 보내는 이미지를 눈으로 한번 확인하는 습관이 좋습니다.</aside>
+<div class="guide"></div></section>
+<section id="mm-rag">
+<p class="eyebrow">03 실무 · RAG 확장</p>
+<h2 class="title">멀티모달 RAG, 세 가지 전략</h2>
+<table class="tbl" style="font-size:24px">
+<tr class="tbl-head"><th style="width:18%">전략</th><th style="width:30%">인덱싱 방법</th><th style="width:26%">장점</th><th style="width:26%">단점</th></tr>
+<tr><td>A. 텍스트 추출</td><td>PDF 파서·OCR로 글자만 뽑아 텍스트 임베딩</td><td>싸고 익숙함. 기존 파이프라인 그대로</td><td>표·도표·레이아웃 정보가 사라짐</td></tr>
+<tr><td>B. 캡션 생성</td><td>VLM이 페이지와 도표를 글로 설명하고, 그 글을 임베딩</td><td>도표의 의미까지 검색됨</td><td>인덱싱할 때 VLM 호출 비용. 설명에서 빠진 내용은 못 찾음</td></tr>
+<tr><td>C. 이미지 그대로</td><td>페이지 이미지를 멀티모달 임베딩(CLIP, ColPali 등)</td><td>레이아웃 보존. OCR 불필요</td><td>벡터 저장량 증가. 새 인프라 필요</td></tr>
+</table>
+<p class="note">공통 팁: 어떤 전략이든, 검색된 페이지의 원본 이미지를 답변 단계에서 VLM에 함께 넘기면 정확도가 오릅니다.</p>
+<aside>지난 RAG 스터디와 가장 직접 이어지는 장입니다. 사내 문서에는 표, 차트, 다이어그램, 스크린샷이 많습니다. 이걸 검색하는 방법은 크게 세 가지입니다. A, 텍스트 추출. 지금 대부분이 쓰는 방식입니다. PDF 파서나 OCR로 글자만 뽑아서 임베딩합니다. 싸고 익숙하지만, 차트의 의미나 표의 구조가 사라집니다. 막대그래프에서 ‘3분기 매출이 급증’이라는 정보는 글자로 존재하지 않으니까요. B, 캡션 생성. 인덱싱 단계에서 VLM에게 페이지나 도표를 글로 설명하게 하고, 그 설명을 임베딩합니다. 기존 텍스트 RAG 인프라를 그대로 쓸 수 있는 게 장점이고, 문서 수만큼 VLM을 호출해야 하는 게 비용입니다. C, 이미지 그대로. 페이지를 이미지로 렌더링해서 멀티모달 임베딩 모델로 바로 임베딩합니다. 2024년 ColPali가 대표적인데, 페이지를 패치 단위의 여러 벡터로 표현하고 질문 토큰과 패치를 세밀하게 비교합니다. OCR이 필요 없고 레이아웃이 보존되지만, 페이지당 벡터가 많아 저장량이 늘고 새 인프라가 필요합니다. 마지막으로, 어떤 전략으로 찾든 답변을 만들 때 원본 페이지 이미지를 같이 넘겨 주면 정확도가 오릅니다. 논의 시간에 우리 문서에는 어떤 전략이 맞을지 이야기해 봅시다.</aside>
+<div class="guide"></div></section>
+<section id="demo">
+<p class="eyebrow">04 데모</p>
+<h2 class="title">직접 돌려 보기</h2>
+<div class="grid3">
+<div class="card"><p class="pill pill-good">로컬 · API 키 불필요</p><h3 class="ct">CLIP 제로샷 분류와 텍스트로 이미지 검색</h3><p class="cd">transformers.js로 CLIP을 내 컴퓨터에서 실행합니다. 임베딩만 바꾼 미니 RAG입니다.</p><p class="code">npm run clip</p></div>
+<div class="card card-key"><p class="pill">Claude API</p><h3 class="ct">에러 스크린샷을 JSON으로</h3><p class="cd">스택트레이스 이미지에서 예외 종류, 파일, 줄 번호, 추정 원인을 구조화 출력으로 꺼냅니다.</p><p class="code">npm run analyze</p></div>
+<div class="card"><p class="pill">Claude API · 무료</p><h3 class="ct">해상도별 토큰 비용 측정</h3><p class="cd">같은 이미지를 크기별로 만들어 토큰 수를 세고, 28×28 계산식과 비교합니다.</p><p class="code">npm run tokens</p></div>
+</div>
+<div class="band"><p class="band-t"><b>코드</b>: multimodal-demo 폴더 · TypeScript · Node.js 20 이상. 샘플 이미지는 코드가 직접 만듭니다.</p></div>
+<aside>데모는 세 개입니다. 시간이 부족하면 1번과 3번만 보여 줘도 됩니다. 1번은 CLIP을 로컬에서 돌립니다. API 키가 필요 없고, 처음 실행할 때 모델 파일을 내려받습니다. 샘플 이미지 몇 장에 대해 ‘a photo of a …’ 문장과의 유사도로 분류하고, 한국어가 아닌 영어 검색어로 이미지를 검색합니다. CLIP 원본은 영어로 학습되어서 영어 검색어가 잘 동작한다는 점도 짚어 주세요. 2번은 Claude API에 에러 화면 이미지를 보내서 JSON으로 받습니다. 출력 스키마를 강제하기 때문에 코드에서 바로 쓸 수 있습니다. 3번은 토큰 카운트 API로 해상도별 이미지 토큰 수를 셉니다. 토큰 카운트는 과금되지 않습니다. 앞 장의 계산식과 실제 숫자가 맞는지 확인하는 게 포인트입니다. 미리 한 번 돌려서 모델 다운로드와 API 키 설정을 끝내 두는 걸 추천합니다.</aside>
+<div class="guide"></div></section>
+<section id="summary" class="dark statement">
+<p class="eyebrow">오늘의 요약</p>
+<div class="sum-row"><p class="sum-n">1</p><p class="sum-t">이미지는 패치로 잘려 토큰이 됩니다 (ViT)</p></div>
+<div class="sum-row"><p class="sum-n">2</p><p class="sum-t">CLIP이 이미지와 문장을 같은 공간에 둡니다</p></div>
+<div class="sum-row"><p class="sum-n">3</p><p class="sum-t">프로젝터가 그 벡터를 LLM에 이어 줍니다 (VLM)</p></div>
+<p class="st-sub">그래서 실무에서는 <b>해상도 = 비용</b>, <b>패치 = 한계</b>, <b>임베딩 = 검색</b>입니다.</p>
+<aside>오늘 내용을 세 줄로 정리합니다. 이미지는 작은 조각으로 잘려 토큰이 되고, CLIP이 그 이미지 벡터와 문장 벡터를 같은 공간에 놓고, 프로젝터가 그 벡터를 LLM 입력으로 이어 줍니다. 실무 감각으로 바꾸면, 해상도가 곧 토큰 수이니 비용이고, 패치 단위로 보는 구조가 개수 세기나 작은 글씨 같은 한계를 만들고, 같은 임베딩 공간 덕분에 텍스트로 이미지를 검색할 수 있습니다. 이제 논의로 넘어갑니다.</aside>
+<div class="guide"></div></section>
+<section id="discussion">
+<h2 class="title">논의: 함께 이야기해 볼 질문 (30분)</h2>
+<div class="grid2">
+<div class="card q-card"><p class="pill">Q1 · 8분 · 적용</p><h3 class="q-t">우리 업무에서 이미지·PDF가 쌓이는 곳은 어디일까요?</h3><p class="q-d">예: 강의 슬라이드와 교재 PDF, CS 문의 첨부 스크린샷, 에러 화면 캡처. 가장 먼저 해 볼 만한 한 가지는?</p></div>
+<div class="card q-card"><p class="pill">Q2 · 8분 · RAG</p><h3 class="q-t">지난 RAG를 멀티모달로 넓힌다면 A·B·C 중 무엇부터?</h3><p class="q-d">우리 문서에 표와 도표가 얼마나 많은지, 인덱싱 비용은 감당할 만한지 따져 봅니다.</p></div>
+<div class="card q-card"><p class="pill pill-warn">Q3 · 7분 · 보안</p><h3 class="q-t">이미지 속 개인정보는 어떻게 다룰까요?</h3><p class="q-d">스크린샷에 회원 이름이나 연락처가 찍혀 있다면? 외부 API로 보내기 전 마스킹은 어디서, 누가 책임질까요?</p></div>
+<div class="card q-card"><p class="pill">Q4 · 7분 · 비용</p><h3 class="q-t">비용과 정확도, 어디서 타협할까요?</h3><p class="q-d">해상도 줄이기, 작은 모델 쓰기, 사람 검토 넣기. 틀려도 되는 일과 안 되는 일을 나눠 봅니다.</p></div>
+</div>
+<aside>논의는 네 질문, 30분입니다. 진행자는 시간만 관리하고, 결론보다 다양한 아이디어를 모으는 데 집중합니다. Q1은 적용처입니다. 이미지나 PDF가 쌓이는데 지금은 사람이 눈으로 보는 곳을 찾아봅니다. 예시는 출발점일 뿐이고, 각자 팀의 사례를 들어 보세요. Q2는 지난 RAG 스터디의 연장입니다. A, B, C 중 우리 문서에는 무엇이 맞을지, 문서에 표와 도표가 얼마나 있는지가 판단 기준입니다. Q3은 꼭 다뤄야 할 질문입니다. 스크린샷에는 의도치 않게 회원 정보가 찍히기 쉽습니다. 텍스트는 검색이나 정규식으로 걸러 낼 수 있지만 이미지는 어렵습니다. 외부 API로 보내기 전에 어디서 어떻게 가릴지, 보안 원칙과 연결해서 이야기해 봅니다. Q4는 비용과 정확도입니다. 데모 3번의 숫자를 떠올리면서, 틀려도 되는 일과 절대 틀리면 안 되는 일을 나누고, 사람 검토를 어디에 둘지 정해 봅니다. 시간이 남으면 각자 다음 주까지 해 볼 작은 실험 하나씩을 정하고 마무리합니다.</aside>
+<div class="guide"></div></section>
+<section id="refs">
+<p class="eyebrow">더 공부하려면</p>
+<h2 class="title">참고 자료</h2>
+<div class="ref"><h3 class="ref-t">An Image is Worth 16x16 Words (ViT) · Dosovitskiy 외, 2020</h3><p class="ref-d">이미지를 패치 토큰으로 바꾸는 출발점</p></div>
+<div class="ref"><h3 class="ref-t">Learning Transferable Visual Models From Natural Language Supervision (CLIP) · Radford 외, 2021</h3><p class="ref-d">대조 학습으로 이미지와 문장을 같은 공간에</p></div>
+<div class="ref"><h3 class="ref-t">Visual Instruction Tuning (LLaVA) · Liu 외, 2023</h3><p class="ref-d">비전 인코더 + 프로젝터 + LLM, 2단계 학습</p></div>
+<div class="ref"><h3 class="ref-t">ColPali: Efficient Document Retrieval with Vision Language Models · Faysse 외, 2024</h3><p class="ref-d">OCR 없이 페이지 이미지로 문서 검색</p></div>
+<div class="ref"><h3 class="ref-t">Claude Vision 문서 · platform.claude.com/docs/en/build-with-claude/vision</h3><p class="ref-d">이미지 토큰 계산, 크기 제한, 권장 사항</p></div>
+<aside>더 깊게 보고 싶은 분들을 위한 자료입니다. 순서대로 읽으면 오늘 발표 흐름과 같습니다. ViT 논문은 앞부분 그림 한 장만 봐도 충분합니다. CLIP 논문은 첫 페이지의 대조 학습 그림과 의사코드가 핵심입니다. LLaVA는 구조 그림과 2단계 학습 부분을, ColPali는 멀티모달 RAG에 관심 있는 분께 추천합니다. 실무에서 Claude API를 쓴다면 Vision 문서의 비용 표와 한계 목록을 꼭 한번 읽어 보세요.</aside>
+<div class="guide"></div></section>
+</body></html>

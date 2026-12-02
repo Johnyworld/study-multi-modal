@@ -1,0 +1,15 @@
+<section id="transformer">
+<p class="eyebrow">02 원리 · 텍스트 복습</p>
+<h2 class="title">먼저, 텍스트는 이렇게 처리됩니다</h2>
+<div style="display:flex; align-items:stretch">
+<div class="card" style="flex:1"><p class="lbl">1 · 토큰화</p><h3 class="ct">문장을 조각으로</h3><p class="code">[배][가][아파][서]</p><p class="cd">자주 쓰는 글자 묶음 단위로 자릅니다</p></div>
+<div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
+<div class="card" style="flex:1"><p class="lbl">2 · 임베딩</p><h3 class="ct">조각마다 벡터 하나</h3><p class="code">배 → [0.12, -0.80, …]</p><p class="cd">RAG에서 본 그 임베딩입니다. 보통 수천 차원</p></div>
+<div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
+<div class="card card-key" style="flex:1"><p class="lbl">3 · Transformer 블록 × N</p><h3 class="ct">서로 참고해 다듬기</h3><p class="code">Attention</p><p class="cd">주변 토큰을 보고 뜻을 정합니다. 다음 장에서 자세히</p></div>
+<div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
+<div class="card" style="flex:1"><p class="lbl">4 · 출력</p><h3 class="ct">다음 토큰 예측</h3><p class="code">병원 62% · 약국 21%</p><p class="cd">한 토큰씩 이어 붙여 문장을 만듭니다</p></div>
+</div>
+<div class="band"><p class="band-t"><b>핵심</b>: 모든 입력은 결국 ‘벡터의 나열’이 됩니다. Transformer는 그 벡터가 글자에서 왔는지 사진에서 왔는지 신경 쓰지 않습니다.</p></div>
+<aside>Transformer를 모른다고 가정하고 아주 짧게 정리합니다. 1단계, 토큰화. 문장을 토큰이라는 조각으로 자릅니다. 단어일 수도, 글자 묶음일 수도 있습니다. 2단계, 임베딩. 토큰마다 미리 학습된 벡터 하나를 꺼내 옵니다. RAG에서 문장 하나를 벡터 하나로 만들었다면, 여기서는 토큰 하나가 벡터 하나입니다. 3단계, Transformer 블록을 여러 번 통과합니다. 각 블록에서 토큰들이 서로를 참고해서 자기 벡터를 고칩니다. 이게 Attention이고 다음 장에서 봅니다. 4단계, 마지막 벡터로 다음에 올 토큰의 확률을 계산합니다. 하나 고르고, 붙이고, 다시 반복하는 게 LLM의 글쓰기입니다. 오늘 가장 중요한 한 줄은 아래 띠입니다. Transformer 입장에서는 벡터의 나열만 있으면 됩니다. 그러니 이미지를 벡터의 나열로 바꿀 수만 있으면 같은 기계로 처리할 수 있습니다.</aside>
+</section>

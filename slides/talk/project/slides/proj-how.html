@@ -1,0 +1,17 @@
+<section id="proj-how">
+<div class="head"><p class="eyebrow">4장 · LLM에 눈 달기</p><h2>번역기 안에서는 이렇게 계산합니다</h2></div>
+<div class="flow">
+<div class="node in" style="--i:0"><p class="nt">① 조각 하나</p><p class="nv" style="font-size:22px">[0.5, -1.2]</p><p class="ns">실제 1,024차원</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="node in" style="--i:1"><p class="nt">② 행렬 곱</p><p class="nv" style="font-size:22px">[0.8, -0.3, 1.1]</p><p class="ns">실제 4,096차원으로 늘림</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="node on in" style="--i:2"><p class="nt">③ 꺾기</p><p class="nv" style="font-size:22px">[0.63, -0.11, 0.95]</p><p class="ns">음수·작은 값은 줄이고 큰 값은 살림 · GELU</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="node in" style="--i:3"><p class="nt">④ 행렬 곱 한 번 더</p><p class="nv" style="font-size:22px">[0.21, 1.06, -0.16]</p><p class="ns">4,096차원 · LLM 단어와 같은 크기</p></div>
+</div>
+<div class="cards">
+<div class="card on in" style="--i:4"><p class="t">왜 ③ 꺾기가 필요할까</p><p class="h">곱하기만 두 번이면 한 번과 같습니다</p><p class="d">꺾기를 넣어야 ‘곧게 펴지지 않는’ 관계도 옮길 수 있습니다.</p></div>
+<div class="card in" style="--i:5"><p class="t">576개 모두 같은 번역기</p><p class="h">조각마다 따로, 계산은 한꺼번에</p><p class="d">같은 가중치를 576번 쓰니 GPU가 행렬 곱 한 번에 처리합니다.</p></div>
+</div>
+<aside>번역기(프로젝터)는 2장의 변환기 계산을 두 번 하고, 그 사이에 꺾기를 한 번 넣은 작은 신경망입니다(2층 MLP, Multi-Layer Perceptron). 화면 숫자는 2차원 → 3차원으로 줄인 연습용 예시이고, 실제로 계산해 맞춘 값입니다. ② 행렬 곱은 16번 슬라이드의 ‘곱해서 더하기’ 그대로이고, 실제로는 1,024차원을 4,096차원으로 늘립니다. ③ 꺾기는 원래 용어로 활성화 함수(Activation Function)이고, LLaVA-1.5는 GELU를 씁니다. 음수와 작은 값은 0 근처로 줄이고, 큰 양수는 거의 그대로 둡니다. 꺾기가 없으면 행렬 곱 두 번은 행렬 곱 한 번으로 합쳐져서, 곧은 변환(늘리기, 돌리기)밖에 못 합니다. 눈의 지도와 LLM 단어 지도는 곧게 맞춰지지 않으니 휘어진 변환이 필요합니다. 그래서 LLaVA 1편은 행렬 곱 한 번(선형 투영)을 썼고, 1.5편에서 2층 MLP로 바꿔 성능이 좋아졌습니다. ④ 결과가 LLM 단어와 같은 4,096차원이라, LLM은 그림 조각을 단어처럼 받습니다. 가중치는 다음 슬라이드의 ① 정렬 단계에서 학습으로 정해집니다.</aside>
+</section>

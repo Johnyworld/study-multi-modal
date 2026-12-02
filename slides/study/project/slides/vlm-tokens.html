@@ -1,0 +1,13 @@
+<section id="vlm-tokens">
+<div class="head"><p class="eyebrow">4회차 · 숫자로 보기</p><h2>이미지 한 장이 프롬프트에서 차지하는 자리</h2></div>
+<table class="tbl">
+<tr class="hd"><th style="width:40%">항목</th><th style="width:30%">값</th><th style="width:30%">출처</th></tr>
+<tr><td>한 변의 패치 수</td><td>336 ÷ 14 = 24</td><td>2회차 공식</td></tr>
+<tr class="hl"><td>이미지 토큰 수</td><td>24 × 24 = 576</td><td>LLaVA-1.5</td></tr>
+<tr><td>토큰 하나의 크기 (프로젝터 전 → 후)</td><td>1024 → 4096</td><td>CLIP → LLM</td></tr>
+<tr><td>질문 “사과가 몇 개야?”</td><td>약 10토큰</td><td>예시</td></tr>
+<tr class="hl"><td>프롬프트 중 이미지 비중</td><td>576 ÷ 586 ≈ 98%</td><td>예시</td></tr>
+</table>
+<div class="note"><x-icon name="Lightbulb"></x-icon><p class="x">이미지가 컨텍스트 대부분을 차지합니다. 5회차의 이미지 토큰 비용 계산이 바로 이 이야기입니다.</p></div>
+<aside>질문 토큰 수는 토크나이저에 따라 달라지는 예시 값입니다. 핵심은 이미지 한 장이 수백 토큰이라는 점입니다.</aside>
+</section>

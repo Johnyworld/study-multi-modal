@@ -1,0 +1,12 @@
+<section id="pieces-why">
+<div class="head"><p class="eyebrow">2장 · 그림을 퍼즐 조각으로</p><h2>왜 픽셀이 아니라 조각일까요?</h2></div>
+<div class="stats">
+<div class="stat in" style="--i:0"><p class="sl">픽셀 하나 = 토큰 하나라면</p><p class="sv">50,176</p><p class="ss">224 × 224 그림 한 장의 토큰 수</p></div>
+<div class="stat on in" style="--i:1"><p class="sl">16 × 16 조각 하나 = 토큰 하나</p><p class="sv">196</p><p class="ss">같은 그림, 256배 적은 토큰</p></div>
+</div>
+<div class="cards">
+<div class="card in" style="--i:2"><p class="t">이유 ① 계산량</p><p class="d">1장에서 본 것처럼 토큰은 서로를 모두 참고합니다. 토큰이 5만 개면 참고 쌍이 25억 개라 감당할 수 없습니다.</p></div>
+<div class="card in" style="--i:3"><p class="t">이유 ② 의미</p><p class="d">픽셀 하나는 ‘주황색 점’일 뿐입니다. 조각 정도는 되어야 귀 끝, 글자 한 획처럼 뜻이 생깁니다.</p></div>
+</div>
+<aside>단어도 글자 하나씩이 아니라 단어 조각(토큰)으로 자르는 것과 같은 이유입니다. 조각 크기는 모델마다 다릅니다: ViT 16픽셀, LLaVA가 쓰는 CLIP 14픽셀, Claude의 토큰 계산 단위 28픽셀.</aside>
+</section>

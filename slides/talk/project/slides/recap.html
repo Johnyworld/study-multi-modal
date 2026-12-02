@@ -1,0 +1,14 @@
+<section id="recap">
+<div class="head"><p class="eyebrow">지난 스터디 복습 · RAG</p><h2>우리는 이미 ‘문장 → 숫자’를 해 봤습니다</h2></div>
+<div class="flow">
+<div class="node in" style="--i:0"><p class="nt">문장</p><p class="ns">“환불 규정 알려줘”</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="node in" style="--i:1"><p class="nt">임베딩 모델</p><p class="ns">문장을 숫자로 바꾸는 모델</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="node in" style="--i:2"><p class="nt">숫자 묶음 하나</p><p class="nv">[0.12, -0.58, …]</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="node on in" style="--i:3"><p class="nt">가까운 것 찾기</p><p class="ns">비슷한 문서를 검색</p></div>
+</div>
+<div class="note"><x-icon name="Lightbulb"></x-icon><p class="x">뜻이 비슷하면 숫자도 비슷하다. 오늘은 이 생각을 <b>그림</b>까지 넓혀 봅니다.</p></div>
+<aside>청중에게 익숙한 RAG 파이프라인에서 출발합니다. 핵심은 ‘뜻이 비슷하면 숫자 묶음도 가깝다’ 한 가지입니다.</aside>
+</section>

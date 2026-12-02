@@ -1,0 +1,12 @@
+<section id="rt-tokens">
+<div class="head"><p class="eyebrow">5회차 · 이미지 토큰 계산</p><h2>28×28 픽셀 한 칸 = 토큰 하나</h2></div>
+<div class="calc"><p class="l">토큰 수</p><p class="r">⌈가로 ÷ 28⌉ × ⌈세로 ÷ 28⌉</p></div>
+<table class="tbl">
+<tr class="hd"><th style="width:34%">이미지 크기</th><th style="width:33%">토큰 (Claude 4.7 이후)</th><th style="width:33%">비고</th></tr>
+<tr><td>200 × 200</td><td>64</td><td>8 × 8칸</td></tr>
+<tr class="hl"><td>1000 × 1000</td><td>1,296</td><td>36 × 36칸</td></tr>
+<tr class="hl"><td>1920 × 1080</td><td>2,691</td><td>69 × 39칸</td></tr>
+<tr><td>3840 × 2160 (4K)</td><td>4,784</td><td>2576 × 1449로 자동 축소</td></tr>
+</table>
+<aside>2회차의 ‘토큰 수 = (해상도 ÷ 패치 크기)²’과 같은 계산입니다. 패치가 16px이 아니라 28px일 뿐입니다.</aside>
+</section>

@@ -1,0 +1,12 @@
+<section id="attention">
+<p class="eyebrow">02 원리 · Attention</p>
+<h2 class="title">Attention: 주변 단어를 보고 뜻을 정합니다</h2>
+<p class="cap" style="margin-top:0; margin-bottom:16px">색이 진할수록 ‘배’가 많이 참고한 단어입니다</p>
+<div class="card ex-card"><p class="tok tok-q">배가</p><p class="tok tok-hi">아파서</p><p class="tok tok-mid">병원에</p><p class="tok tok-lo">갔다</p><x-shape kind="arrow-right" class="ex-arrow"></x-shape><p class="res">‘배’ = 신체 부위</p></div>
+<div class="card ex-card" style="margin-top:20px"><p class="tok tok-q">배를</p><p class="tok tok-hi">타고</p><p class="tok tok-mid">섬에</p><p class="tok tok-lo">갔다</p><x-shape kind="arrow-right" class="ex-arrow"></x-shape><p class="res">‘배’ = 탈것</p></div>
+<div class="grid2" style="margin-top:32px">
+<div class="card"><h3 class="ct">어떻게 계산하나요</h3><p class="cd">각 토큰이 다른 모든 토큰에게 ‘나랑 얼마나 관련 있어?’를 묻고(Query·Key), 관련도만큼 정보를 섞어(Value) 자기 벡터를 고칩니다.</p></div>
+<div class="card card-key"><h3 class="ct">이미지에도 똑같이</h3><p class="cd">이미지 조각(패치)도 토큰이 되면, ‘이 조각 옆의 조각은 귀일까 꼬리일까’를 같은 방식으로 따집니다.</p></div>
+</div>
+<aside>Attention을 한 문장으로 말하면, 주변을 보고 내 뜻을 정하는 것입니다. ‘배’라는 같은 단어가 첫 문장에서는 아파서, 병원과 함께 나와서 신체 부위가 되고, 둘째 문장에서는 타고, 섬과 함께 나와서 탈것이 됩니다. 사람이 문맥으로 뜻을 정하는 것과 같습니다. 계산은 이렇습니다. 토큰마다 Query, Key, Value라는 세 벡터를 만듭니다. 내 Query와 다른 토큰의 Key를 내적하면 관련도 점수가 나오고, 이 점수를 확률처럼 정규화한 뒤 Value들을 그 비율로 섞어서 내 벡터를 업데이트합니다. 검색으로 비유하면 Query는 검색어, Key는 문서 제목, Value는 문서 내용입니다. RAG의 유사도 검색과 아주 닮았습니다. 중요한 점: 이 계산은 토큰이 글자인지 아닌지 상관없습니다. 이미지 조각을 토큰으로 넣으면, 조각끼리 서로를 보고 ‘나는 고양이 귀의 일부구나’를 알아냅니다. 그게 다음 장의 ViT입니다.</aside>
+</section>

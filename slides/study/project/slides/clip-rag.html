@@ -1,0 +1,14 @@
+<section id="clip-rag">
+<div class="head"><p class="eyebrow">3회차 · 활용 ② 텍스트로 이미지 검색</p><h2>임베딩 모델만 바꾼 RAG입니다</h2></div>
+<table class="tbl">
+<tr class="hd"><th style="width:20%">단계</th><th style="width:40%">지난 스터디의 RAG</th><th style="width:40%">CLIP 검색</th></tr>
+<tr><td>색인</td><td>문서 → 텍스트 임베딩</td><td>이미지 → CLIP 이미지 벡터</td></tr>
+<tr><td>질문</td><td>텍스트 임베딩</td><td>CLIP 텍스트 벡터</td></tr>
+<tr class="hl"><td>검색</td><td>벡터 DB · 코사인 · Top-k</td><td>똑같음</td></tr>
+</table>
+<div class="cards">
+<div class="card"><p class="t">5회차 예고</p><p class="d">멀티모달 RAG 전략 C(이미지를 그대로 임베딩)의 기본형입니다.</p></div>
+<div class="card"><p class="t">활용 ③ 이미지 생성</p><p class="d">Stable Diffusion v1은 프롬프트 이해에 CLIP ViT-L/14 텍스트 인코더를 고정해서 씁니다.</p></div>
+</div>
+<aside>Stable Diffusion 이후 버전은 OpenCLIP 같은 다른 인코더를 쓰거나 여러 개를 함께 씁니다.</aside>
+</section>

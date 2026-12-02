@@ -1,0 +1,21 @@
+<section id="dict">
+<div class="head"><p class="eyebrow">2장 · 그림을 퍼즐 조각으로</p><h2>단어는 사전에서 찾고, 조각은 계산으로 만듭니다</h2></div>
+<div class="lanes">
+<div class="lane in" style="--i:0"><p class="lb">단어</p>
+<div class="node"><p class="nt">‘고양이’</p><p class="ns">단어 조각 하나</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="node" style="flex:1.6"><p class="nt">사전에서 그 줄을 찾기</p><p class="ns">단어는 약 5만 종류라 표에 미리 적어 둘 수 있습니다 · 임베딩 테이블 조회</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="node"><p class="nv">[0.21, -0.40, …]</p><p class="ns">숫자 묶음 1,024차원</p></div>
+</div>
+<div class="lane in" style="--i:1"><p class="lb">그림 조각</p>
+<div class="node"><p class="nt">픽셀 숫자 768개</p><p class="ns">16×16 픽셀 × RGB</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="node on" style="flex:1.6"><p class="nt">숫자마다 가중치를 곱해 더하기</p><p class="ns">픽셀 하나만 달라도 다른 조각이라 표를 만들 수 없습니다 · 선형 투영</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="node"><p class="nv">[0.12, -0.58, …]</p><p class="ns">숫자 묶음 1,024차원</p></div>
+</div>
+</div>
+<div class="note in" style="--i:2"><x-icon name="Lightbulb"></x-icon><p class="x">마트로 비유하면: 바코드 상품은 <b>가격표에서 찾고</b>, 무게로 파는 채소는 저울에서 <b>무게 × 단가로 계산</b>합니다. 방법은 달라도 결과는 똑같이 ‘가격’입니다.</p></div>
+<aside>쉽게 말하면 이렇습니다. 단어는 종류를 셀 수 있으니 번호를 매겨 표에서 꺼내 쓰고, 그림 조각은 종류를 셀 수 없으니 정해진 공식에 넣어 그때그때 계산합니다. 공식 속 가중치는 사람이 정하지 않고 학습으로 정해집니다. 중요한 건 끝이 같다는 점입니다. 둘 다 1,024차원 숫자 묶음이 되므로, 그다음부터는 1장의 Attention이 단어와 조각을 구분하지 않고 그대로 씁니다. 숫자 묶음 값은 설명용 예시이고, 1,024차원은 ViT-Large 기준이고, 단어 쪽도 같은 크기(GPT-2 Medium)로 맞췄습니다. 다음 슬라이드들에서 사전 조회, 사전이 안 되는 이유, 계산 과정을 하나씩 봅니다.</aside>
+</section>

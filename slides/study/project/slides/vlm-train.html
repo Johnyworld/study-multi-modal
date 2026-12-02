@@ -1,0 +1,13 @@
+<section id="vlm-train">
+<div class="head"><p class="eyebrow">4회차 · 두 단계 학습</p><h2>먼저 번역기를 맞추고, 그다음 대화를 가르칩니다</h2></div>
+<table class="tbl">
+<tr class="hd"><th style="width:20%">단계</th><th style="width:28%">학습하는 부분</th><th style="width:26%">데이터</th><th style="width:26%">목표</th></tr>
+<tr><td>① 정렬</td><td>프로젝터만 (ViT, LLM 고정)</td><td>(이미지, 캡션) 약 56만 쌍</td><td>이미지 토큰을 LLM이 읽을 수 있게</td></tr>
+<tr class="hl"><td>② 지시 튜닝</td><td>프로젝터 + LLM (ViT 고정)</td><td>이미지 질문-답 대화 약 66만 개</td><td>이미지를 보고 지시를 따르게</td></tr>
+</table>
+<div class="cards">
+<div class="card"><p class="t">왜 1단계에서 LLM을 얼리나</p><p class="d">처음 프로젝터는 무작위라 엉뚱한 벡터를 냅니다. 이때 LLM까지 고치면 이미 배운 언어 능력이 흐트러집니다.</p></div>
+<div class="card on"><p class="t">ViT는 끝까지 고정</p><p class="d">CLIP이 이미 이미지-텍스트 정렬을 배웠기 때문에 그대로 씁니다.</p></div>
+</div>
+<aside>숫자는 LLaVA-1.5 논문 기준(558K, 665K)입니다. 최초 LLaVA는 1단계 59.5만 쌍, 2단계 GPT-4로 만든 15.8만 개였습니다.</aside>
+</section>

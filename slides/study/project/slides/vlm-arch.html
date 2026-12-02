@@ -1,0 +1,22 @@
+<section id="vlm-arch">
+<div class="head"><p class="eyebrow">4회차 · LLaVA 구조</p><h2>CLIP ViT → 프로젝터 → LLM</h2></div>
+<div class="lanes">
+<div class="lane">
+<div class="box"><p class="bt">이미지</p><p class="bs">336×336</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="box"><p class="bt">CLIP ViT-L/14</p><p class="bs">3회차 이미지 인코더</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="box"><p class="bt">패치 벡터 576개</p><p class="bs">각 1024차원</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="box on"><p class="bt">MLP 프로젝터</p><p class="bs">1024 → 4096</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="box"><p class="bt">LLM</p><p class="bs">이미지 토큰 + 질문</p></div>
+</div>
+</div>
+<div class="cards">
+<div class="card"><p class="t">CLIP ViT</p><p class="d">이미 이미지-텍스트 정렬을 배운 눈. CLS 하나가 아니라 패치 벡터 전부를 꺼냅니다.</p></div>
+<div class="card on"><p class="t">프로젝터</p><p class="d">CLIP의 벡터 공간을 LLM의 단어 벡터 공간으로 옮기는 번역기. 작은 신경망(2층 MLP)입니다.</p></div>
+<div class="card"><p class="t">LLM</p><p class="d">이미지 토큰을 질문 앞에 붙여 받고, 평소처럼 다음 토큰을 생성합니다.</p></div>
+</div>
+<aside>LLaVA-1.5 7B 기준: Vicuna-7B의 단어 벡터가 4096차원이므로 프로젝터 출력도 4096차원입니다. 최초 LLaVA는 224px 입력과 선형 변환 한 층을 썼습니다.</aside>
+</section>

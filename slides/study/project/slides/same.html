@@ -1,0 +1,11 @@
+<section id="same">
+<div class="head"><p class="eyebrow">1회차 · 확인 질문 Q1 보충</p><h2>막 꺼낸 임베딩은 문맥을 모릅니다</h2></div>
+<table class="tbl">
+<tr class="hd"><th style="width:30%">문장</th><th style="width:30%">테이블 조회 직후 (같음)</th><th style="width:40%">Attention 통과 후 (달라짐)</th></tr>
+<tr><td>"배가 아파서"</td><td>배 = [1, 1]</td><td>[0.11, 1.80] · 신체 쪽</td></tr>
+<tr><td>"배를 타고"</td><td>배 = [1, 1]</td><td>[1.80, 0.11] · 탈것 쪽</td></tr>
+</table>
+<p class="small">벡터의 두 칸을 [탈것 성분, 신체 성분]으로 본 장난감 예시입니다.</p>
+<div class="note"><x-icon name="Key"></x-icon><p class="x">같은 토큰 ID → 같은 행 → 같은 벡터. 처음에는 같고, 문맥은 그다음 Attention이 입힙니다.</p></div>
+<aside>1회차 Q1에서 헷갈렸던 부분입니다. 테이블 조회 단계에서는 주변 단어를 전혀 보지 않으므로 두 문장의 배는 똑같은 벡터입니다. 같으니까 문제이고, 그래서 Attention이 필요합니다.</aside>
+</section>

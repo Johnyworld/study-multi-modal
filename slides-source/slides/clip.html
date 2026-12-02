@@ -1,0 +1,24 @@
+<section id="clip">
+<p class="eyebrow">02 원리 · 텍스트와 이미지 연결</p>
+<h2 class="title">CLIP: 이미지와 문장을 같은 공간에</h2>
+<div style="display:flex; gap:72px">
+<div style="width:676px; display:flex; flex-direction:column">
+<p class="cap" style="margin-top:0; margin-bottom:16px">행: 이미지 벡터 · 열: 문장 벡터 · 칸: 유사도</p>
+<div class="mx">
+<p class="mx-h"></p><p class="mx-h">강아지</p><p class="mx-h">고양이</p><p class="mx-h">자동차</p><p class="mx-h">피자</p>
+<p class="mx-r">강아지 사진</p><p class="mx-c mx-d">0.31</p><p class="mx-c">0.12</p><p class="mx-c">0.03</p><p class="mx-c">0.02</p>
+<p class="mx-r">고양이 사진</p><p class="mx-c">0.11</p><p class="mx-c mx-d">0.29</p><p class="mx-c">0.02</p><p class="mx-c">0.04</p>
+<p class="mx-r">자동차 사진</p><p class="mx-c">0.02</p><p class="mx-c">0.03</p><p class="mx-c mx-d">0.33</p><p class="mx-c">0.01</p>
+<p class="mx-r">피자 사진</p><p class="mx-c">0.03</p><p class="mx-c">0.02</p><p class="mx-c">0.01</p><p class="mx-c mx-d">0.30</p>
+</div>
+<p class="cap">파란 대각선 = 짝이 맞는 쌍. 숫자는 이해를 돕는 예시입니다</p>
+</div>
+<div class="steps">
+<div class="step"><p class="step-n">1</p><div class="step-b"><h3 class="step-t">데이터</h3><p class="step-d">인터넷에서 모은 (이미지, 캡션) 쌍 4억 개</p></div></div>
+<div class="step"><p class="step-n">2</p><div class="step-b"><h3 class="step-t">인코더 두 개</h3><p class="step-d">이미지 인코더(ViT)와 텍스트 인코더가 각각 같은 길이의 벡터를 만듭니다</p></div></div>
+<div class="step"><p class="step-n">3</p><div class="step-b"><h3 class="step-t">대조 학습</h3><p class="step-d">짝이 맞는 쌍은 가깝게, 나머지는 멀게 당깁니다. 같은 배치의 다른 캡션이 모두 오답 역할을 합니다</p></div></div>
+<div class="step"><p class="step-n">4</p><div class="step-b"><h3 class="step-t">결과</h3><p class="step-d">형식이 달라도 의미가 같으면 가까운 벡터가 됩니다</p></div></div>
+</div>
+</div>
+<aside>ViT로 이미지를 벡터로 만들 수 있게 됐습니다. 그런데 이 이미지 벡터와 문장 벡터는 서로 다른 언어를 씁니다. 둘을 같은 공간에 놓은 것이 2021년 OpenAI의 CLIP입니다. 인터넷에서 사진과 그 사진의 설명 문장 4억 쌍을 모았습니다. 이미지 인코더와 텍스트 인코더를 따로 두고, 학습할 때는 이 행렬처럼 생각합니다. 배치에 사진 N장과 캡션 N개를 넣고 모든 조합의 유사도를 계산합니다. 대각선, 즉 원래 짝인 쌍은 유사도가 높아지도록, 나머지는 낮아지도록 학습합니다. 이걸 대조 학습, contrastive learning이라고 합니다. 별도로 라벨을 달 필요가 없다는 게 핵심입니다. 인터넷의 캡션 자체가 라벨입니다. 결과적으로 ‘강아지 사진’ 벡터와 ‘a photo of a dog’ 문장 벡터가 같은 공간에서 가까이 놓입니다. RAG에서 질문 벡터와 문서 벡터가 가까우면 관련 문서라고 판단했던 것과 똑같은 구조입니다. 행렬의 숫자는 설명용 예시이고 실제 값은 아닙니다.</aside>
+</section>

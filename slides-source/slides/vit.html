@@ -1,0 +1,26 @@
+<section id="vit">
+<p class="eyebrow">02 원리 · 이미지 → 토큰</p>
+<h2 class="title">ViT: 이미지를 조각내 토큰으로</h2>
+<div style="display:flex; gap:64px">
+<div style="width:448px; display:flex; flex-direction:column">
+<svg viewBox="0 0 448 448" width="448" height="448" aria-label="산과 해가 그려진 풍경 이미지 위에 14 곱하기 14 격자가 겹쳐 있고, 조각 하나가 파란 테두리로 강조되어 있다">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d8f5"/><stop offset="1" stop-color="#f3f5f8"/></linearGradient></defs>
+<rect x="0" y="0" width="448" height="448" rx="12" fill="url(#sky)"/>
+<circle cx="336" cy="112" r="48" fill="#f0b45a"/>
+<polygon points="0,448 0,300 110,180 220,300 300,220 448,340 448,448" fill="#5a6574"/>
+<polygon points="0,448 0,380 150,300 300,380 448,330 448,448" fill="#1c7a4b"/>
+<path d="M32 0V448M64 0V448M96 0V448M128 0V448M160 0V448M192 0V448M224 0V448M256 0V448M288 0V448M320 0V448M352 0V448M384 0V448M416 0V448M0 32H448M0 64H448M0 96H448M0 128H448M0 160H448M0 192H448M0 224H448M0 256H448M0 288H448M0 320H448M0 352H448M0 384H448M0 416H448" stroke="#ffffff" stroke-opacity="0.75" stroke-width="2" fill="none"/>
+<rect x="320" y="96" width="32" height="32" fill="none" stroke="#2451c7" stroke-width="5"/>
+</svg>
+<p class="cap">224×224 이미지 → 16×16 픽셀 조각 196개</p>
+<p class="quote">이미지 = 단어 196개짜리 문장</p>
+</div>
+<div class="steps">
+<div class="step"><p class="step-n">1</p><div class="step-b"><h3 class="step-t">자르기</h3><p class="step-d">224×224 이미지를 16×16 픽셀 조각으로 자릅니다. 14 × 14 = 196조각</p></div></div>
+<div class="step"><p class="step-n">2</p><div class="step-b"><h3 class="step-t">펼쳐서 벡터로</h3><p class="step-d">조각 하나 = 16 × 16 × 3(RGB) = 768개 숫자. 선형 변환으로 벡터 1개를 만듭니다</p></div></div>
+<div class="step"><p class="step-n">3</p><div class="step-b"><h3 class="step-t">위치 더하기</h3><p class="step-d">몇 번째 조각인지 위치 정보를 더합니다. 없으면 퍼즐 조각이 섞인 것과 같습니다</p></div></div>
+<div class="step"><p class="step-n">4</p><div class="step-b"><h3 class="step-t">Transformer에 넣기</h3><p class="step-d">이후는 텍스트와 같습니다. 조각끼리 Attention으로 서로를 참고합니다</p></div></div>
+</div>
+</div>
+<aside>2020년 구글이 낸 논문, 제목이 “An Image is Worth 16x16 Words”입니다. 이미지 한 장은 16×16 조각 단어들과 같다는 뜻입니다. 방법은 정말 단순합니다. 224×224 이미지를 16×16 픽셀 정사각형으로 자르면 가로 14개, 세로 14개, 총 196조각이 나옵니다. 조각 하나에는 16×16 픽셀, 픽셀마다 RGB 3개 값이 있으니 768개 숫자가 있습니다. 이걸 한 줄로 펼쳐서 학습된 행렬을 곱하면 벡터 하나가 됩니다. 텍스트의 임베딩 단계와 똑같은 역할입니다. 그리고 이 조각이 몇 번째 위치인지 위치 정보를 더해 줍니다. Transformer는 기본적으로 순서를 모르기 때문입니다. 이렇게 만든 196개의 벡터를 Transformer에 넣으면, 앞에서 본 Attention으로 조각끼리 서로를 참고합니다. 그래서 이미지는 단어 196개짜리 문장이 됩니다. 이 숫자, 조각 크기와 조각 개수가 나중에 실무 파트에서 비용과 한계로 다시 등장합니다. 기억해 두세요.</aside>
+</section>

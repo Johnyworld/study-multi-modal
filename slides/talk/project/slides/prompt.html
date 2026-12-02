@@ -1,0 +1,16 @@
+<section id="prompt" class="alt" style="gap:44px">
+<div class="head"><p class="eyebrow">4장 · 쓸 때 (사용)</p><h2>RAG 프롬프트와 같은 모양입니다</h2></div>
+<div class="pbars" style="gap:16px">
+<div class="pb in" style="--i:0; flex-direction:row; align-items:center; gap:24px"><p class="pl" style="width:300px">RAG</p><div class="pbar" style="height:64px; flex:1"><div class="seg doc"><p>검색한 문서</p></div><div class="seg q"><p>질문</p></div></div></div>
+<div class="pb in" style="--i:1; flex-direction:row; align-items:center; gap:24px"><p class="pl" style="width:300px">VLM (LLaVA-1.5)</p><div class="pbar" style="height:64px; flex:1"><div class="seg img"><p>그림 조각 576토큰</p></div><div class="seg q"><p>질문 10토큰</p></div></div></div>
+</div>
+<table class="tbl in" style="--i:2; font-size:26px">
+<tr class="hd"><th style="width:42%">RAG에서 알던 것</th><th>VLM에서도 똑같이</th></tr>
+<tr class="hl"><td>질문이 문서를 참고해 답합니다</td><td>질문의 ‘사과’가 사과 조각을 참고 · <b>글과 그림이 처음 섞이는 곳</b></td></tr>
+<tr><td>문서가 길면 토큰 비용이 큽니다</td><td>그림 한 장 576토큰, 프롬프트의 98% → 5장 비용</td></tr>
+<tr><td>근거가 없으면 지어냅니다 (환각)</td><td>그림에서 잘 안 보이면 지어냅니다 → 5장 약점</td></tr>
+<tr><td>문서를 넣어도 모델은 학습하지 않습니다</td><td>스크린샷을 보내도 <b>읽기만 하고</b> 학습하지 않습니다</td></tr>
+<tr><td>문서를 질문 앞에 둡니다</td><td>이미지도 질문 앞에 (Claude 공식 문서 권장)</td></tr>
+</table>
+<aside>LLM 입장에서 그림은 ‘질문 앞에 붙은 참고 자료’입니다. RAG의 검색 문서와 같은 자리에 들어가니, RAG에서 겪던 일이 그대로 일어납니다. 첫째 줄이 가장 중요합니다. 3장 CLIP에서는 글과 그림이 끝까지 따로였고, 여기 LLM 안에서 질문의 ‘사과’ 토큰이 Attention으로 576개 조각을 훑어보며 처음으로 섞입니다. 둘째, LLaVA-1.5는 그림 한 장을 576토큰으로 넣으니 질문이 10토큰이면 프롬프트의 약 98%가 그림입니다(576 ÷ 586). 셋째, 문서에 근거가 없으면 지어내듯, 그림에서 잘 안 보이는 부분도 그럴듯하게 지어냅니다. 넷째, 학습은 모델을 만들 때(앞 슬라이드) 끝났고, 쓸 때는 그림을 조각으로 바꿔 읽기만 합니다. 마지막으로 Claude 공식 문서도 문서처럼 이미지를 질문보다 앞에 둘 때 가장 잘 된다고 안내합니다.</aside>
+</section>
